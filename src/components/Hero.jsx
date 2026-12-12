@@ -1,5 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { Sparkles } from 'lucide-react';
 import { personalInfo } from '@/data/portfolio';
 
@@ -75,11 +76,13 @@ export default function Hero() {
           >
             <div className="p-0.5 sm:p-1 rounded-full bg-gradient-to-tr from-[#E5E1D8] via-[#FAF9F6] to-[#E06D53]/30 dark:from-neutral-800 dark:via-neutral-700 dark:to-[#6366F1]/30 shadow-lg shadow-[#181A20]/5 dark:shadow-black/40">
               <div className="relative w-28 h-28 sm:w-36 sm:h-36 lg:w-36 lg:h-36 rounded-full overflow-hidden border-2 border-[#FAF9F6] dark:border-[#181B24] bg-[#FAF9F6] dark:bg-[#181B24]">
-                <img
+                <Image
                   src="/assets/HeroProfile.png"
                   alt={personalInfo.name}
-                  className="w-full h-full object-cover scale-[1.4] origin-[50%_15%]"
-                  loading="eager"
+                  fill
+                  sizes="(max-width: 640px) 112px, 144px"
+                  priority
+                  className="object-cover scale-[1.4] origin-[50%_15%]"
                 />
               </div>
             </div>

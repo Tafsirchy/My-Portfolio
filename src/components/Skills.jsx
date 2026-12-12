@@ -29,6 +29,7 @@ import {
   SiPostman,
   SiLinux,
 } from 'react-icons/si';
+import { skills as portfolioSkills } from '@/data/portfolio';
 
 // Authentic Official Multi-Tone Hexagon Logos for C, C++, and C#
 function CIcon({ className }) {
@@ -63,77 +64,45 @@ function CSharpIcon({ className }) {
   );
 }
 
-const skillCategories = [
-  {
-    num: '01',
-    title: 'Core Languages',
-    description: 'Foundational programming and scripting languages.',
-    badgeColor: 'text-[#4F46E5] bg-[#4F46E5]/10 border-[#4F46E5]/20',
-    skills: [
-      { name: 'JavaScript (ES6+)', icon: SiJavascript, color: '#F7DF1E' },
-      { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-      { name: 'HTML5', icon: SiHtml5, color: '#E34F26' },
-      { name: 'CSS3', icon: SiCss3, color: '#1572B6' },
-      { name: 'C', icon: CIcon, isCustomSvg: true },
-      { name: 'C++', icon: CPlusPlusIcon, isCustomSvg: true },
-      { name: 'C#', icon: CSharpIcon, isCustomSvg: true },
-      { name: 'Python', icon: SiPython, color: '#3776AB' },
-      { name: 'Go', icon: SiGo, color: '#00ADD8' },
-      { name: 'Rust', icon: SiRust, color: '#CE412B' },
-    ],
-  },
-  {
-    num: '02',
-    title: 'Frontend Engineering',
-    description: 'Modern frameworks, styling architectures, and state engines.',
-    badgeColor: 'text-[#4F46E5] bg-[#4F46E5]/10 border-[#4F46E5]/20',
-    skills: [
-      { name: 'React 19', icon: SiReact, color: '#61DAFB' },
-      { name: 'Next.js 16', icon: SiNextdotjs, color: '#181A20' },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
-      { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
-    ],
-  },
-  {
-    num: '03',
-    title: 'Backend & APIs',
-    description: 'Server architecture, RESTful services, and authorization.',
-    badgeColor: 'text-[#E06D53] bg-[#E06D53]/10 border-[#E06D53]/20',
-    skills: [
-      { name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E' },
-      { name: 'Express.js', icon: SiExpress, color: '#181A20' },
-      { name: 'NestJS', icon: SiNestjs, color: '#E0234E' },
-      { name: 'RESTful API', icon: Network, color: '#4F46E5' },
-      { name: 'JWT & OAuth', icon: SiJsonwebtokens, color: '#181A20' },
-    ],
-  },
-  {
-    num: '04',
-    title: 'Databases & Storage',
-    description: 'Relational & document stores, caching, and ORMs.',
-    badgeColor: 'text-[#4F46E5] bg-[#4F46E5]/10 border-[#4F46E5]/20',
-    skills: [
-      { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-      { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
-      { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
-      { name: 'Prisma ORM', icon: SiPrisma, color: '#2D3748' },
-      { name: 'Redis', icon: SiRedis, color: '#DC382D' },
-      { name: 'Firebase', icon: SiFirebase, color: '#FFCA28' },
-    ],
-  },
-  {
-    num: '05',
-    title: 'DevOps & Tooling',
-    description: 'Version control, cloud deployment, and developer tooling.',
-    badgeColor: 'text-[#E06D53] bg-[#E06D53]/10 border-[#E06D53]/20',
-    skills: [
-      { name: 'Git & GitHub', icon: SiGithub, color: '#181717' },
-      { name: 'Vercel', icon: SiVercel, color: '#181A20' },
-      { name: 'Netlify', icon: SiNetlify, color: '#00C7B7' },
-      { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
-      { name: 'Linux', icon: SiLinux, color: '#FCC624' },
-    ],
-  },
+const skillIconMap = {
+  'JavaScript (ES6+)': { icon: SiJavascript, color: '#F7DF1E' },
+  TypeScript: { icon: SiTypescript, color: '#3178C6' },
+  HTML5: { icon: SiHtml5, color: '#E34F26' },
+  CSS3: { icon: SiCss3, color: '#1572B6' },
+  C: { icon: CIcon, isCustomSvg: true },
+  'C++': { icon: CPlusPlusIcon, isCustomSvg: true },
+  'C#': { icon: CSharpIcon, isCustomSvg: true },
+  Python: { icon: SiPython, color: '#3776AB' },
+  Go: { icon: SiGo, color: '#00ADD8' },
+  Rust: { icon: SiRust, color: '#CE412B' },
+  'React 19': { icon: SiReact, color: '#61DAFB' },
+  'Next.js 16': { icon: SiNextdotjs, colorClass: 'text-[#181A20] dark:text-white' },
+  'Tailwind CSS': { icon: SiTailwindcss, color: '#06B6D4' },
+  Figma: { icon: SiFigma, color: '#F24E1E' },
+  'Node.js': { icon: SiNodedotjs, color: '#5FA04E' },
+  'Express.js': { icon: SiExpress, colorClass: 'text-[#181A20] dark:text-white' },
+  NestJS: { icon: SiNestjs, color: '#E0234E' },
+  'RESTful API': { icon: Network, colorClass: 'text-[#4F46E5] dark:text-[#818CF8]' },
+  'JWT & OAuth': { icon: SiJsonwebtokens, colorClass: 'text-[#181A20] dark:text-white' },
+  MongoDB: { icon: SiMongodb, color: '#47A248' },
+  PostgreSQL: { icon: SiPostgresql, color: '#4169E1' },
+  MySQL: { icon: SiMysql, color: '#4479A1' },
+  'Prisma ORM': { icon: SiPrisma, colorClass: 'text-[#2D3748] dark:text-[#E2E8F0]' },
+  Redis: { icon: SiRedis, color: '#DC382D' },
+  Firebase: { icon: SiFirebase, color: '#FFCA28' },
+  'Git & GitHub': { icon: SiGithub, colorClass: 'text-[#181717] dark:text-white' },
+  Vercel: { icon: SiVercel, colorClass: 'text-[#181A20] dark:text-white' },
+  Netlify: { icon: SiNetlify, color: '#00C7B7' },
+  Postman: { icon: SiPostman, color: '#FF6C37' },
+  Linux: { icon: SiLinux, color: '#FCC624' },
+};
+
+const categoryAccents = [
+  'text-[#4F46E5] dark:text-[#818CF8] bg-[#4F46E5]/10 dark:bg-[#6366F1]/15 border-[#4F46E5]/20 dark:border-[#6366F1]/30',
+  'text-[#4F46E5] dark:text-[#818CF8] bg-[#4F46E5]/10 dark:bg-[#6366F1]/15 border-[#4F46E5]/20 dark:border-[#6366F1]/30',
+  'text-[#E06D53] dark:text-[#F59E0B] bg-[#E06D53]/10 dark:bg-[#F59E0B]/15 border-[#E06D53]/20 dark:border-[#F59E0B]/30',
+  'text-[#4F46E5] dark:text-[#818CF8] bg-[#4F46E5]/10 dark:bg-[#6366F1]/15 border-[#4F46E5]/20 dark:border-[#6366F1]/30',
+  'text-[#E06D53] dark:text-[#F59E0B] bg-[#E06D53]/10 dark:bg-[#F59E0B]/15 border-[#E06D53]/20 dark:border-[#F59E0B]/30',
 ];
 
 export default function Skills() {
@@ -158,50 +127,56 @@ export default function Skills() {
       </div>
 
       <div className="space-y-4">
-        {skillCategories.map((category, idx) => (
-          <motion.div
-            key={category.num}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: idx * 0.05 }}
-            className="p-5 sm:p-6 rounded-2xl bg-[#F1EFEA] dark:bg-[#181B24] border border-[rgba(24,26,32,0.07)] dark:border-white/10 shadow-xs hover:shadow-sm transition-all duration-200 space-y-4"
-          >
-            {/* Category Header */}
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[rgba(24,26,32,0.06)] dark:border-white/5">
-              <div className="flex items-center gap-2.5">
-                <span className={`px-2.5 py-0.5 rounded-md text-xs font-bold border ${category.badgeColor}`}>
-                  {category.num}
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-[#181A20] dark:text-[#F3F4F6]">
-                  {category.title}
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-[#5A606E] dark:text-[#9CA3AF] font-sans">
-                {category.description}
-              </p>
-            </div>
+        {portfolioSkills.map((category, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const badgeColor = categoryAccents[idx % categoryAccents.length];
 
-            {/* Skills Pills in Warm Alabaster Housing */}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {category.skills.map((skill) => {
-                const Icon = skill.icon;
-                return (
-                  <div
-                    key={skill.name}
-                    className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1117] border border-[rgba(24,26,32,0.07)] dark:border-white/10 hover:border-[#4F46E5]/40 dark:hover:border-[#6366F1]/40 text-[#181A20] dark:text-[#F3F4F6] text-xs sm:text-sm font-semibold transition-all duration-200 shadow-xs hover:scale-[1.02] cursor-default"
-                  >
-                    <Icon
-                      className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110"
-                      style={skill.isCustomSvg ? undefined : { color: skill.color }}
-                    />
-                    <span>{skill.name}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        ))}
+          return (
+            <motion.div
+              key={category.category}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: idx * 0.05 }}
+              className="p-5 sm:p-6 rounded-2xl bg-[#F1EFEA] dark:bg-[#181B24] border border-[rgba(24,26,32,0.07)] dark:border-white/10 shadow-xs hover:shadow-sm transition-all duration-200 space-y-4"
+            >
+              {/* Category Header */}
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[rgba(24,26,32,0.06)] dark:border-white/5">
+                <div className="flex items-center gap-2.5">
+                  <span className={`px-2.5 py-0.5 rounded-md text-xs font-bold border ${badgeColor}`}>
+                    {num}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-bold text-[#181A20] dark:text-[#F3F4F6]">
+                    {category.category}
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-[#5A606E] dark:text-[#9CA3AF] font-sans">
+                  {category.description}
+                </p>
+              </div>
+
+              {/* Skills Pills in Warm Alabaster Housing */}
+              <div className="flex flex-wrap gap-2 pt-1">
+                {category.items.map((skill) => {
+                  const meta = skillIconMap[skill.name] || { icon: Network, colorClass: 'text-[#4F46E5] dark:text-[#818CF8]' };
+                  const Icon = meta.icon;
+                  return (
+                    <div
+                      key={skill.name}
+                      className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1117] border border-[rgba(24,26,32,0.07)] dark:border-white/10 hover:border-[#4F46E5]/40 dark:hover:border-[#6366F1]/40 text-[#181A20] dark:text-[#F3F4F6] text-xs sm:text-sm font-semibold transition-all duration-200 shadow-xs hover:scale-[1.02] cursor-default"
+                    >
+                      <Icon
+                        className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${meta.colorClass || ''}`}
+                        style={meta.isCustomSvg || meta.colorClass ? undefined : { color: meta.color }}
+                      />
+                      <span>{skill.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

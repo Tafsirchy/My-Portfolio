@@ -1,7 +1,7 @@
 // Portfolio Data
 export const personalInfo = {
   name: "Tafsir Chowdhury",
-  tagline: "Web Developer",
+  tagline: "Full-Stack Web Developer",
   headline: "Building amazing web experiences with modern technologies",
   email: "tafsirchy1000@gmail.com",
   phone: "+880 1633996633",
@@ -13,23 +13,35 @@ export const personalInfo = {
 
 export const socialLinks = [
   {
+    id: "github",
     name: "GitHub",
+    label: "GitHub",
     url: "https://github.com/Tafsirchy",
+    handle: "@Tafsirchy",
     icon: "Github",
   },
   {
+    id: "linkedin",
     name: "LinkedIn",
+    label: "LinkedIn",
     url: "https://www.linkedin.com/in/tafsirchy/",
+    handle: "tafsirchy",
     icon: "Linkedin",
   },
   {
-    name: "Twitter",
+    id: "x",
+    name: "Twitter / X",
+    label: "X",
     url: "https://x.com/chy_tafsir",
+    handle: "@chy_tafsir",
     icon: "Twitter",
   },
   {
+    id: "facebook",
     name: "Facebook",
-    url: "https://www.facebook.com/tafsir.chowdhury.973567",
+    label: "Facebook",
+    url: "https://www.facebook.com/tafsirchy.16",
+    handle: "@tafsirchy.16",
     icon: "Facebook",
   },
 ];

@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import { ArrowLeft, FolderGit2 } from 'lucide-react';
+import Dock from '@/components/Dock';
 
 export const metadata = {
   title: '404 — Page Not Found',
@@ -10,34 +9,43 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-zinc-900 font-sans flex flex-col justify-between">
-      <Navbar />
-      <main className="flex-1 flex flex-col items-center justify-center text-center px-4 py-20">
-        <span className="text-xs font-bold uppercase tracking-[0.3em] text-zinc-400 mb-4">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1117] text-[#181A20] dark:text-[#F3F4F6] font-sans selection:bg-[#4F46E5] selection:text-white transition-colors duration-200 flex flex-col">
+      <main
+        id="main-content"
+        className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-16 pb-32 flex flex-col items-center justify-center text-center space-y-6"
+      >
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1EFEA] dark:bg-[#181B24] border border-[rgba(24,26,32,0.07)] dark:border-white/10 text-xs font-bold uppercase tracking-[0.2em] text-[#E06D53] dark:text-[#F59E0B] shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-[#E06D53] dark:bg-[#F59E0B]" />
           Error 404
-        </span>
-        <h1 className="text-5xl sm:text-7xl font-serif text-zinc-900 mb-6">
+        </div>
+
+        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-[#181A20] dark:text-[#F3F4F6]">
           Page Not Found
         </h1>
-        <p className="text-zinc-600 max-w-md mx-auto mb-8 text-sm leading-relaxed">
-          The page you are looking for doesn&apos;t exist or has been moved. Explore our latest projects or return to the homepage.
+
+        <p className="text-sm sm:text-base text-[#5A606E] dark:text-[#9CA3AF] max-w-md mx-auto leading-relaxed">
+          The page you are looking for doesn&apos;t exist or has been moved. Explore my case studies or return to the homepage.
         </p>
-        <div className="flex flex-wrap gap-4 justify-center">
+
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-zinc-900 text-[#FFFFFF] text-xs font-bold uppercase tracking-widest hover:bg-zinc-800 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-bold shadow-md shadow-[#4F46E5]/20 transition-all hover:scale-105"
           >
-            <ArrowLeft className="w-4 h-4" /> Return Home
+            <ArrowLeft className="w-4 h-4" />
+            <span>Return Home</span>
           </Link>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-zinc-900 text-zinc-900 text-xs font-bold uppercase tracking-widest hover:bg-zinc-100 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F1EFEA] dark:bg-[#181B24] hover:bg-[#E8E5DD] dark:hover:bg-[#222632] border border-[rgba(24,26,32,0.08)] dark:border-white/10 text-[#181A20] dark:text-[#F3F4F6] text-sm font-semibold transition-colors shadow-xs"
           >
-            View All Projects
+            <FolderGit2 className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" />
+            <span>View All Projects</span>
           </Link>
         </div>
       </main>
-      <Footer />
+
+      <Dock />
     </div>
   );
 }

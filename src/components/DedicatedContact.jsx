@@ -10,7 +10,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { SiWhatsapp, SiGithub, SiLinkedin, SiX, SiFacebook } from 'react-icons/si';
-import { personalInfo } from '@/data/portfolio';
+import { personalInfo, socialLinks as portfolioSocialLinks } from '@/data/portfolio';
 import emailjs from '@emailjs/browser';
 import SuccessModal from './SuccessModal';
 
@@ -118,52 +118,53 @@ export default function DedicatedContact() {
     },
   ];
 
-  const socialLinks = [
-    { 
-      name: 'GitHub', 
-      url: 'https://github.com/Tafsirchy', 
-      icon: SiGithub, 
-      handle: '@Tafsirchy',
-      iconColor: 'text-[#181717] dark:text-white',
+  const socialStyleMap = {
+    github: {
+      icon: SiGithub,
+      color: 'text-[#181717] dark:text-white',
       iconBoxBg: 'bg-black/5 dark:bg-white/10 border-black/10 dark:border-white/15',
       hoverBorder: 'hover:border-black/30 dark:hover:border-white/30',
       hoverBg: 'hover:bg-black/5 dark:hover:bg-white/5',
       textHover: 'group-hover:text-black dark:group-hover:text-white',
     },
-    { 
-      name: 'LinkedIn', 
-      url: 'https://www.linkedin.com/in/tafsirchy/', 
-      icon: SiLinkedin, 
-      handle: 'tafsirchy',
-      iconColor: 'text-[#0A66C2]',
+    linkedin: {
+      icon: SiLinkedin,
+      color: 'text-[#0A66C2]',
       iconBoxBg: 'bg-[#0A66C2]/10 dark:bg-[#0A66C2]/15 border-[#0A66C2]/25 dark:border-[#0A66C2]/30',
       hoverBorder: 'hover:border-[#0A66C2]/40',
       hoverBg: 'hover:bg-[#0A66C2]/5',
       textHover: 'group-hover:text-[#0A66C2]',
     },
-    { 
-      name: 'Twitter / X', 
-      url: 'https://x.com/chy_tafsir', 
-      icon: SiX, 
-      handle: '@chy_tafsir',
-      iconColor: 'text-black dark:text-white',
+    x: {
+      icon: SiX,
+      color: 'text-black dark:text-white',
       iconBoxBg: 'bg-black/5 dark:bg-white/10 border-black/10 dark:border-white/15',
       hoverBorder: 'hover:border-black/30 dark:hover:border-white/30',
       hoverBg: 'hover:bg-black/5 dark:hover:bg-white/5',
       textHover: 'group-hover:text-black dark:group-hover:text-white',
     },
-    { 
-      name: 'Facebook', 
-      url: 'https://www.facebook.com/tafsir.chowdhury.973567', 
-      icon: SiFacebook, 
-      handle: 'Tafsir Chowdhury',
-      iconColor: 'text-[#1877F2]',
+    facebook: {
+      icon: SiFacebook,
+      color: 'text-[#1877F2]',
       iconBoxBg: 'bg-[#1877F2]/10 dark:bg-[#1877F2]/15 border-[#1877F2]/25 dark:border-[#1877F2]/30',
       hoverBorder: 'hover:border-[#1877F2]/40',
       hoverBg: 'hover:bg-[#1877F2]/5',
       textHover: 'group-hover:text-[#1877F2]',
     },
-  ];
+  };
+
+  const socialLinks = portfolioSocialLinks.map((social) => {
+    const style = socialStyleMap[social.id] || socialStyleMap.github;
+    return {
+      ...social,
+      icon: style.icon,
+      iconColor: style.color,
+      iconBoxBg: style.iconBoxBg,
+      hoverBorder: style.hoverBorder,
+      hoverBg: style.hoverBg,
+      textHover: style.textHover,
+    };
+  });
 
   return (
     <div className="space-y-12">
@@ -174,7 +175,7 @@ export default function DedicatedContact() {
 
       {/* Primary Channels in Soft Stone Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {contactChannels.map((channel, idx) => {
+        {contactChannels.map((channel) => {
           const Icon = channel.icon;
           return (
             <motion.div

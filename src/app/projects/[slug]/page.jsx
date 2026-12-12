@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, Github, Code2, Sparkles, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, ArrowUpRight, Github, Code2, Sparkles } from 'lucide-react';
 import { getAllProjects, getProjectBySlug } from '@/data/portfolio';
 import Dock from '@/components/Dock';
 
@@ -168,11 +169,13 @@ export default async function ProjectDetailPage({ params }) {
         {project.images && project.images[0] && (
           <section className="overflow-hidden rounded-2xl border border-[rgba(24,26,32,0.08)] shadow-lg bg-white">
             <div className="relative aspect-[16/10] w-full">
-              <img
+              <Image
                 src={project.images[0]}
                 alt={`${project.title} preview screenshot`}
-                className="w-full h-full object-cover object-top"
-                loading="eager"
+                fill
+                sizes="(max-width: 896px) 100vw, 800px"
+                priority
+                className="object-cover object-top"
               />
             </div>
           </section>

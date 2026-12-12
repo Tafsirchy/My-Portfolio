@@ -5,9 +5,9 @@ import { personalInfo } from '@/data/portfolio';
 
 export default function About() {
   const highlights = [
-    { label: 'Clean Architecture', icon: Code, accent: 'text-[#4F46E5]' },
-    { label: 'Lightning Performance', icon: Zap, accent: 'text-[#E06D53]' },
-    { label: 'Production Security', icon: Shield, accent: 'text-[#181A20]' },
+    { label: 'Clean Architecture', icon: Code, accent: 'text-[#4F46E5] dark:text-[#818CF8]' },
+    { label: 'Lightning Performance', icon: Zap, accent: 'text-[#E06D53] dark:text-[#F59E0B]' },
+    { label: 'Production Security', icon: Shield, accent: 'text-[#181A20] dark:text-[#F3F4F6]' },
   ];
 
   return (

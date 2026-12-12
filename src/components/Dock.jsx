@@ -1,6 +1,7 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { 
   motion, 
   useMotionValue, 
@@ -18,7 +19,7 @@ import {
   ArrowUp
 } from 'lucide-react';
 import { SiGithub, SiLinkedin, SiX } from 'react-icons/si';
-import { personalInfo } from '@/data/portfolio';
+import { personalInfo, socialLinks } from '@/data/portfolio';
 
 // Shared responsive item sizing for mobile/touch (CSS-driven so SSR & narrow screens never overflow)
 const RESPONSIVE_ITEM_CLASSES =
@@ -73,7 +74,10 @@ function DockItem({ mouseX, item, activeTooltip, setActiveTooltip, canMagnify })
         href={item.href}
         {...linkProps}
         aria-label={item.label}
-        className={`w-full h-full rounded-full flex items-center justify-center transition-all active:scale-90 ${item.color} ${item.hoverBg}`}
+        aria-current={item.isActive ? 'page' : undefined}
+        className={`w-full h-full rounded-full flex items-center justify-center transition-all active:scale-90 ${item.color} ${
+          item.isActive ? item.activeBg : item.hoverBg
+        }`}
       >
         <Icon className={RESPONSIVE_ICON_CLASSES} />
       </Link>
@@ -140,32 +144,46 @@ function DockButton({
   );
 }
 
+const emptySubscribe = () => () => {};
+const useIsClient = () =>
+  useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+function subscribeTheme(callback) {
+  window.addEventListener('storage', callback);
+  window.addEventListener('theme-change', callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('theme-change', callback);
+  };
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+function getThemeServerSnapshot() {
+  return 'light';
+}
+
 export default function Dock() {
+  const pathname = usePathname() || '/';
   const [activeTooltip, setActiveTooltip] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [theme, setTheme] = useState('light');
-  const [mounted, setMounted] = useState(false);
+  const isClient = useIsClient();
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
   const [canMagnify, setCanMagnify] = useState(false);
   const mouseX = useMotionValue(Infinity);
 
   useEffect(() => {
-    setMounted(true);
-
     // Enable macOS hover magnification only on sm+ screens with fine hover pointers
     const mql = window.matchMedia('(min-width: 640px) and (hover: hover) and (pointer: fine)');
     const updateMagnify = () => setCanMagnify(mql.matches);
     updateMagnify();
     mql.addEventListener('change', updateMagnify);
-
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      document.documentElement.classList.add('dark');
-      setTheme('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      setTheme('light');
-    }
 
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
@@ -182,12 +200,11 @@ export default function Dock() {
     if (theme === 'dark') {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
-      setTheme('light');
     } else {
       document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');
-      setTheme('dark');
     }
+    window.dispatchEvent(new Event('theme-change'));
   };
 
   const scrollToTop = () => {
@@ -201,52 +218,62 @@ export default function Dock() {
       href: '/', 
       icon: Home, 
       isExternal: false,
+      isActive: pathname === '/',
       color: 'text-[#4F46E5] dark:text-[#818CF8]',
       hoverBg: 'hover:bg-[#4F46E5]/10',
+      activeBg: 'bg-[#4F46E5]/15 dark:bg-[#6366F1]/20 ring-1 ring-[#4F46E5]/30 dark:ring-[#818CF8]/35',
     },
     { 
       label: 'Projects', 
       href: '/projects', 
       icon: FolderGit2, 
       isExternal: false,
+      isActive: pathname === '/projects' || pathname.startsWith('/projects/'),
       color: 'text-[#4F46E5] dark:text-[#818CF8]',
       hoverBg: 'hover:bg-[#4F46E5]/10',
+      activeBg: 'bg-[#4F46E5]/15 dark:bg-[#6366F1]/20 ring-1 ring-[#4F46E5]/30 dark:ring-[#818CF8]/35',
     },
   ];
 
-  // Group 2: Social & Contact
-  const socialItems = [
-    { 
-      label: 'GitHub', 
-      href: 'https://github.com/Tafsirchy', 
-      icon: SiGithub, 
-      isExternal: true,
+  const dockSocialStyleMap = {
+    github: {
+      icon: SiGithub,
       color: 'text-[#181717] dark:text-white',
       hoverBg: 'hover:bg-black/10 dark:hover:bg-white/10',
     },
-    { 
-      label: 'LinkedIn', 
-      href: 'https://www.linkedin.com/in/tafsirchy/', 
-      icon: SiLinkedin, 
-      isExternal: true,
+    linkedin: {
+      icon: SiLinkedin,
       color: 'text-[#0A66C2]',
       hoverBg: 'hover:bg-[#0A66C2]/10',
     },
-    { 
-      label: 'X', 
-      href: 'https://x.com/chy_tafsir', 
-      icon: SiX, 
-      isExternal: true,
+    x: {
+      icon: SiX,
       color: 'text-black dark:text-white',
       hoverBg: 'hover:bg-black/10 dark:hover:bg-white/10',
     },
+  };
+
+  // Group 2: Social & Contact (derived from shared portfolio.js socialLinks)
+  const socialItems = [
+    ...socialLinks
+      .filter((s) => dockSocialStyleMap[s.id])
+      .map((s) => ({
+        label: s.label,
+        href: s.url,
+        icon: dockSocialStyleMap[s.id].icon,
+        isExternal: true,
+        color: dockSocialStyleMap[s.id].color,
+        hoverBg: dockSocialStyleMap[s.id].hoverBg,
+      })),
     { 
       label: 'Contact', 
       href: '/contact', 
       icon: Mail, 
       isExternal: false,
+      isActive: pathname === '/contact' || pathname.startsWith('/contact/'),
       color: 'text-[#E06D53] dark:text-[#F59E0B]',
       hoverBg: 'hover:bg-[#E06D53]/10 dark:hover:bg-[#F59E0B]/10',
+      activeBg: 'bg-[#E06D53]/15 dark:bg-[#F59E0B]/20 ring-1 ring-[#E06D53]/35 dark:ring-[#F59E0B]/40',
     },
   ];
 
@@ -318,7 +345,7 @@ export default function Dock() {
         ))}
 
         {/* Theme Toggle Button */}
-        {mounted && (
+        {isClient && (
           <DockButton
             mouseX={mouseX}
             label="theme"

@@ -1,79 +1,55 @@
-# System.Connect // Tafsir's Personal Portfolio 🚀
+# Tafsir Chowdhury — Personal Portfolio
 
-A modern, terminal-inspired, and highly interactive personal portfolio website designed to showcase my projects, skills, and experience as a Full-Stack Developer. 
+A modern, minimalist developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS**, and **Framer Motion** — showcasing projects, work experience, education, skills, and direct contact channels.
 
-![Portfolio Version](https://img.shields.io/badge/Version-2.0-06b6d4?style=for-the-badge)
-![React](https://img.shields.io/badge/React-19.2-20232a?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-7.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+Live URL: [https://tafsirchy.vercel.app](https://tafsirchy.vercel.app)
 
 ---
 
-## 🎨 The Aesthetic
-This portfolio is built with a **minimalist editorial** aesthetic. It features:
-- A clean white/black canvas with restrained typography-led hierarchy.
-- Elegant serif display headings paired with Inter for body copy.
-- Subtle Framer Motion scroll reveals and hover interactions.
+## Architecture & Highlights
 
-## 🛠️ Tech Stack & Dependencies
-- **Frontend Framework:** React 19 (via Vite)
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion (scroll reveals, hover interactions)
+- **Bento Minimalist Design System**: Warm Alabaster (`#FAF9F6`) & Midnight Ink (`#0F1117`) light/dark themes with Electric Indigo (`#4F46E5`) and Warm Terracotta (`#E06D53`) accents.
+- **Floating Bottom Dock (`src/components/Dock.jsx`)**: Responsive touch-friendly dock on mobile with macOS-style Framer Motion spring magnification on desktop, theme toggle, and scroll-to-top button.
+- **Homepage Showcase (`src/app/page.jsx`)**: Hero, About, Work Experience, Education & Certifications, Skills & Technologies, **4 Featured Projects**, and Contact CTA.
+- **Dedicated Pages**:
+  - `/projects` — Full showcase of all 9 engineering case studies.
+  - `/projects/[slug]` — Statically generated (SSG) case study pages with JSON-LD `SoftwareApplication` schema, architecture challenges, and roadmaps.
+  - `/contact` — Direct contact channels (Email, WhatsApp, Socials) and EmailJS contact form.
+- **SEO Ready**: Dynamic `sitemap.xml`, `robots.txt`, OpenGraph metadata, and Schema.org `Person` & `SoftwareApplication` structured data.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16.4 (App Router, Turbopack) + React 19
+- **Styling:** Tailwind CSS 3.4 + Dark Mode (`class`)
+- **Animations:** Framer Motion
 - **Icons:** Lucide React & React Icons
-- **Email Service:** @emailjs/browser (fully client-side contact form)
+- **Contact Form:** `@emailjs/browser`
 
-## 📦 Features
-1. **Hero Section:** Typographic introduction with a layered portrait composition.
-2. **Projects Showcase:** Detailed cards for full-stack applications with a filtered grid and a case-study modal (live preview + static image).
-3. **Experience Timeline:** Clean, animated representation of my professional journey.
-4. **Secure Communication (Contact):** fully functional email transmission powered by EmailJS without exposing backend APIs.
+---
 
-## 🚀 Getting Started
+## Getting Started
 
-### Prerequisites
-Make sure you have Node.js and npm installed.
-
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Tafsirchy/My-Portfolio.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd My-Portfolio
-   ```
-3. Install dependencies:
+1. **Install dependencies**
    ```bash
    npm install
    ```
 
-### Environment Variables
-Create a `.env` file in the root directory and configure your EmailJS credentials:
-```env
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
+2. **Configure environment variables (`.env`)**
+   ```env
+   NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+   NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+   ```
 
-### Running Locally
-Start the Vite development server:
-```bash
-npm run dev
-```
+3. **Run development server**
+   ```bash
+   npm run dev
+   ```
 
-### Deployment
-The project is configured for seamless deployment on platforms like **Vercel** or **Firebase Hosting**.
-```bash
-npm run build
-firebase deploy
-```
-*(Currently live at: https://tafsir-portfolio.web.app)*
-
----
-
-## 🤝 Let's Connect
-Feel free to reach out if you want to collaborate on a project or just say hi!
-- **Email:** [EMAIL_ADDRESS] (tafsirchy1000@gmail.com)
-- **GitHub:** [@Tafsirchy](https://github.com/Tafsirchy)
-
-> "Transmitting data securely..." 👾
+4. **Lint & build**
+   ```bash
+   npm run lint
+   npm run build
+   ```

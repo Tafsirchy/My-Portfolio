@@ -1,17 +1,11 @@
-import { Inter, Dancing_Script } from 'next/font/google';
+import { Inter } from 'next/font/google';
+import Script from 'next/script';
 import '../index.css';
-import { personalInfo } from '@/data/portfolio';
+import { personalInfo, socialLinks } from '@/data/portfolio';
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
-  display: 'swap',
-});
-
-const dancingScript = Dancing_Script({
-  subsets: ['latin'],
-  weight: ['600'],
-  variable: '--font-dancing-script',
   display: 'swap',
 });
 
@@ -81,16 +75,30 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/assets/Logo.png', type: 'image/png' },
+      { url: '/assets/logo-trimmed.png', type: 'image/png' },
       { url: '/icon.png', type: 'image/png' },
     ],
-    shortcut: '/assets/Logo.png',
+    shortcut: '/assets/logo-trimmed.png',
     apple: [
-      { url: '/assets/Logo.png', type: 'image/png' },
+      { url: '/assets/logo-trimmed.png', type: 'image/png' },
       { url: '/apple-icon.png', type: 'image/png' },
     ],
   },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({ children }) {
   const jsonLd = {
@@ -107,12 +115,7 @@ export default function RootLayout({ children }) {
       addressLocality: personalInfo.location,
       addressCountry: 'Bangladesh',
     },
-    sameAs: [
-      'https://github.com/Tafsirchy',
-      'https://www.linkedin.com/in/tafsirchy/',
-      'https://x.com/chy_tafsir',
-      'https://www.facebook.com/tafsir.chowdhury.973567',
-    ],
+    sameAs: socialLinks.map((social) => social.url),
     knowsAbout: [
       'Next.js',
       'React',
@@ -127,7 +130,12 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${dancingScript.variable} scroll-smooth`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${inter.variable} scroll-smooth`}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -135,6 +143,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="font-sans bg-[#FAF9F6] dark:bg-[#0F1117] text-[#181A20] dark:text-[#F3F4F6] selection:bg-[#4F46E5] selection:text-white min-h-screen relative overflow-x-hidden transition-colors duration-200">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         {/* Soft Ambient Warmth Atmosphere */}
         <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
           <div className="absolute -top-40 -left-40 w-[32rem] h-[32rem] bg-gradient-to-br from-[#E06D53]/08 dark:from-[#F59E0B]/08 to-[#FAF9F6]/0 rounded-full blur-3xl" />

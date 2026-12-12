@@ -1,8 +1,10 @@
+import Image from 'next/image';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Experience from '@/components/Experience';
 import Education from '@/components/Education';
 import Skills from '@/components/Skills';
+import Projects from '@/components/Projects';
 import Dock from '@/components/Dock';
 import { personalInfo } from '@/data/portfolio';
 
@@ -15,14 +17,17 @@ export default function HomePage() {
         <Experience />
         <Education />
         <Skills />
+        <Projects />
 
         {/* Contact Section Concept */}
         <section id="contact" className="pt-6 pb-28 sm:pb-32 text-center flex flex-col items-center justify-center space-y-4">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shadow-md border border-black/10 dark:border-white/15 bg-black hover:scale-105 transition-transform duration-200 shrink-0">
-            <img
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shadow-md border border-black/10 dark:border-white/15 bg-black hover:scale-105 transition-transform duration-200 shrink-0">
+            <Image
               src="/assets/logo-trimmed.png"
               alt="Tafsir Chowdhury Logo"
-              className="w-full h-full object-cover"
+              fill
+              sizes="56px"
+              className="object-cover"
             />
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#181A20] dark:text-[#F3F4F6]">
