@@ -79,7 +79,7 @@ function DockItem({ mouseX, item, activeTooltip, setActiveTooltip, canMagnify })
           item.isActive ? item.activeBg : item.hoverBg
         }`}
       >
-        <Icon className={RESPONSIVE_ICON_CLASSES} />
+        <Icon className={RESPONSIVE_ICON_CLASSES} aria-hidden="true" />
       </Link>
     </motion.div>
   );
@@ -135,7 +135,7 @@ function DockButton({
       <button
         type="button"
         onClick={onClick}
-        aria-label={label}
+        aria-label={tooltip || label}
         className={`w-full h-full rounded-full flex items-center justify-center transition-all active:scale-90 cursor-pointer ${hoverClass}`}
       >
         {children}
