@@ -3,81 +3,97 @@
 @tailwind utilities;
 
 :root {
-  /* 70% Base Canvas & Surfaces */
+  /* 70% Warm Ivory Canvas & Surfaces */
   --canvas: #FAF9F6;
   --surface: #F1EFEA;
+  --surface-elevated: #FFFFFF;
   --surface-hover: #E8E5DD;
-  --surface-border: rgba(24, 26, 32, 0.07);
+  --surface-border: rgba(24, 26, 32, 0.09);
+  --surface-border-strong: rgba(24, 26, 32, 0.16);
 
-  /* 20% Typography */
+  /* 20% Editorial Ink Hierarchy */
   --text-primary: #181A20;
   --text-muted: #5A606E;
-  --text-subtle: #8A909E;
+  --text-subtle: #6E7482;
 
-  /* 10% Accents */
+  /* 10% Purposeful Accents */
   --accent-indigo: #4F46E5;
   --accent-indigo-hover: #4338CA;
-  --accent-indigo-subtle: rgba(79, 70, 229, 0.08);
+  --accent-indigo-subtle: rgba(79, 70, 229, 0.10);
 
-  --accent-terracotta: #E06D53;
-  --accent-terracotta-hover: #C8563D;
+  --accent-terracotta: #C8563D;
+  --accent-terracotta-ui: #E06D53;
   --accent-terracotta-subtle: rgba(224, 109, 83, 0.10);
+
+  /* Focus & Selection */
+  --focus-ring: #4F46E5;
 }
 
 .dark {
-  /* 70% Midnight Ink Canvas & Elevated Charcoal */
+  /* 70% Midnight Ink Canvas & Charcoal Surfaces */
   --canvas: #0F1117;
-  --surface: #181B24;
-  --surface-hover: #222632;
-  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface: #171A23;
+  --surface-elevated: #1D212D;
+  --surface-hover: #232836;
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-border-strong: rgba(255, 255, 255, 0.16);
 
-  /* 20% Typography */
+  /* 20% Ink Hierarchy */
   --text-primary: #F3F4F6;
-  --text-muted: #9CA3AF;
-  --text-subtle: #6B7280;
+  --text-muted: #A1A8B5;
+  --text-subtle: #7C8393;
 
-  /* 10% Accents */
-  --accent-indigo: #6366F1;
-  --accent-indigo-hover: #818CF8;
-  --accent-indigo-subtle: rgba(99, 102, 241, 0.12);
+  /* 10% Purposeful Accents */
+  --accent-indigo: #818CF8;
+  --accent-indigo-hover: #A5B4FC;
+  --accent-indigo-subtle: rgba(99, 102, 241, 0.16);
 
   --accent-terracotta: #F59E0B;
-  --accent-terracotta-hover: #D97706;
-  --accent-terracotta-subtle: rgba(245, 158, 11, 0.12);
+  --accent-terracotta-ui: #F59E0B;
+  --accent-terracotta-subtle: rgba(245, 158, 11, 0.14);
+
+  --focus-ring: #818CF8;
 }
 
 @layer base {
   * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
+    border-color: var(--surface-border);
   }
 
   html {
-    scroll-padding-top: 90px;
+    scroll-padding-top: 48px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #FAF9F6;
-    color: #181A20;
+    font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas);
+    color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
     line-height: 1.6;
   }
 
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
-    background: #4F46E5;
+    background: var(--accent-indigo);
     color: #FFFFFF;
   }
-}
 
-.dark body {
-  background-color: #0F1117;
-  color: #F3F4F6;
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
 /* Minimalist Warm Custom Scrollbar */
@@ -86,15 +102,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #0F1117;
+  background: var(--canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #E5E1D8;
+  background: #DCD7CC;
   border-radius: 9999px;
 }
 
@@ -103,11 +115,21 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4CFBF;
+  background: #C8C2B4;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #3B4154;
+}
+
+/* Respect Reduced Motion for CSS Animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Hide scrollbar utility */
