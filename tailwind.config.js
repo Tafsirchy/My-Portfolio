@@ -8,16 +8,14 @@ export default {
     extend: {
       colors: {
         canvas: {
-          DEFAULT: '#FAF9F6',
-          muted: '#F4F2EC',
+          DEFAULT: 'var(--canvas)',
           dark: '#0F1117',
         },
         surface: {
-          DEFAULT: '#F1EFEA',
-          hover: '#E8E5DD',
-          border: 'rgba(24, 26, 32, 0.07)',
-          dark: '#181B24',
-          'dark-hover': '#222632',
+          DEFAULT: 'var(--surface)',
+          elevated: 'var(--surface-elevated)',
+          hover: 'var(--surface-hover)',
+          border: 'var(--surface-border)',
         },
         obsidian: {
           DEFAULT: '#181A20',
@@ -30,7 +28,7 @@ export default {
         indigo: {
           accent: '#4F46E5',
           hover: '#4338CA',
-          subtle: 'rgba(79, 70, 229, 0.08)',
+          subtle: 'rgba(79, 70, 229, 0.10)',
         },
         terracotta: {
           DEFAULT: '#E06D53',
@@ -39,9 +37,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-inter)', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
     },
   },
   plugins: [],
-}
+};
