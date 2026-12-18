@@ -1,6 +1,7 @@
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import '../index.css';
+import MotionProvider from '@/components/MotionProvider';
 import { personalInfo, socialLinks } from '@/data/portfolio';
 
 const inter = Inter({
@@ -75,13 +76,12 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/assets/logo-trimmed.png', type: 'image/png' },
       { url: '/icon.png', type: 'image/png' },
+      { url: '/assets/Mine.Logo.jpeg', type: 'image/jpeg' },
     ],
-    shortcut: '/assets/logo-trimmed.png',
+    shortcut: '/icon.png',
     apple: [
-      { url: '/assets/logo-trimmed.png', type: 'image/png' },
-      { url: '/apple-icon.png', type: 'image/png' },
+      { url: '/icon.png', type: 'image/png' },
     ],
   },
 };
@@ -146,12 +146,6 @@ export default function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
-        {/* Soft Ambient Warmth Atmosphere */}
-        <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
-          <div className="absolute -top-40 -left-40 w-[32rem] h-[32rem] bg-gradient-to-br from-[#E06D53]/08 dark:from-[#F59E0B]/08 to-[#FAF9F6]/0 rounded-full blur-3xl" />
-          <div className="absolute top-1/4 -right-40 w-[30rem] h-[30rem] bg-gradient-to-br from-[#4F46E5]/08 dark:from-[#6366F1]/08 to-[#FAF9F6]/0 rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-1/4 w-[28rem] h-[28rem] bg-gradient-to-br from-[#E06D53]/06 via-[#4F46E5]/05 to-[#FAF9F6]/0 rounded-full blur-3xl" />
-        </div>
 
         <a
           href="#main-content"
@@ -159,7 +153,7 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
