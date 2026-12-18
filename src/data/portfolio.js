@@ -349,18 +349,17 @@ export const projects = [
   },
   {
     id: 4,
-    slug: "vitalflow-emergency-blood",
-    title: "VitalFlow",
-    description: "An efficient emergency blood search platform allowing users to find donors based on blood group and district/Upazila. Features include blood requests, real-time notifications, role-based access for Admins and Volunteers, and secure payment integration via Stripe.",
+    slug: "blood-and-life",
+    title: "BLOOD&LIFE",
+    description: "A full-stack, bilingual (বাংলা / English) national emergency blood dispatch and voluntary donor coordination platform built for Bangladesh. Features live SOS emergency broadcasting, 4-tier geographic donor search, hospital surgical & ICU demand boards, 90-day biological recovery tracking, anti-fraud phone verification, QR donation certificates, and split-token authentication with TOTP 2FA.",
     images: [
-      "/assets/VF1.png"
+      "/assets/Blood&Life.png"
     ],
-    technologies: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Firebase", "Stripe", "Tailwind CSS", "DaisyUI"],
-    liveUrl: "https://vitalflow-9b72a.web.app/",
-    githubUrl: "https://github.com/Tafsirchy/VitalFlow-Frontend.git",
-    githubServerUrl: "https://github.com/Tafsirchy/VitalFlow-BackendNew.git",
-    challenges: "Managing complex user roles and implementing a secure, error-tolerant search algorithm for emergency blood matching.",
-    futurePlans: "Adding a map-based donor location feature and integrating with local hospital APIs for real-time inventory tracking.",
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "MongoDB", "Mongoose", "Upstash Redis", "Resend", "Web Push"],
+    liveUrl: "https://blood-life-drab.vercel.app",
+    githubUrl: "https://github.com/Tafsirchy/Blood-Life",
+    challenges: "Engineering an integrated Next.js 16 TypeScript monolith with 4-tier Bangladesh geographic search (Divisions to Unions), MongoDB atomic unit decrements ($inc), 90-day biological recovery cooldowns, split-token JWT refresh rotation with TOTP 2FA, Upstash Redis sliding-window rate limiting, and multi-channel dispatch via Resend, VAPID Web Push, and Telegram.",
+    futurePlans: "Automated SMS gateway fallback for rural low-connectivity emergency donor dispatches, direct hospital blood bank inventory synchronization webhooks, and mandatory production staff TOTP 2FA enforcement.",
     featured: true,
   },
   {
