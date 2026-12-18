@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowUpRight, Github, Code2, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Github, Code2 } from 'lucide-react';
 import { getAllProjects, getProjectBySlug } from '@/data/portfolio';
 import Dock from '@/components/Dock';
 
@@ -67,6 +67,10 @@ export default async function ProjectDetailPage({ params }) {
   const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
   const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
 
+  const architectureType = project.githubServerUrl
+    ? 'Decoupled Frontend & Backend APIs'
+    : 'Unified Full-Stack Application';
+
   const projectSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -84,60 +88,75 @@ export default async function ProjectDetailPage({ params }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1117] text-[#181A20] dark:text-[#F3F4F6] font-sans selection:bg-[#4F46E5] selection:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1117] text-[#181A20] dark:text-[#F3F4F6] font-sans transition-colors duration-200">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
       />
 
-      <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-20 space-y-8 sm:space-y-12">
-        
+      <main
+        id="main-content"
+        className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-20 space-y-10 sm:space-y-12"
+      >
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center justify-between text-sm font-semibold text-[#5A606E] dark:text-[#9CA3AF]">
+        <nav aria-label="Breadcrumb" className="flex items-center justify-between text-sm font-semibold">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-[#4F46E5] dark:text-[#6366F1] hover:text-[#4338CA] transition-colors"
+            className="inline-flex items-center gap-2 min-h-[40px] text-[#4F46E5] dark:text-[#818CF8] hover:text-[#4338CA] dark:hover:text-[#A5B4FC] transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Projects
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Back to Projects</span>
           </Link>
-          <Link href="/" className="text-[#5A606E] dark:text-[#9CA3AF] hover:text-[#181A20] dark:hover:text-white transition-colors">
-            Home
+          <Link
+            href="/"
+            aria-label="Tafsir Chowdhury — Home"
+            className="inline-flex items-center gap-2 min-h-[40px] text-[#5A606E] dark:text-[#A1A8B5] hover:text-[#181A20] dark:hover:text-white transition-colors cursor-pointer"
+          >
+            <span>Home</span>
+            <span className="relative w-8 h-8 rounded-lg overflow-hidden border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#08172B] shrink-0">
+              <Image
+                src="/assets/Me.Logo.jpeg"
+                alt="Tafsir Chowdhury Logo"
+                fill
+                sizes="32px"
+                className="object-cover"
+              />
+            </span>
           </Link>
-        </div>
+        </nav>
 
         {/* Header */}
         <header className="space-y-5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 bg-[#4F46E5]/10 dark:bg-[#6366F1]/10 text-[#4F46E5] dark:text-[#6366F1] text-xs font-bold rounded-full border border-[#4F46E5]/20 dark:border-[#6366F1]/20">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2.5 py-1 bg-[#4F46E5]/10 dark:bg-[#6366F1]/15 text-[#4F46E5] dark:text-[#818CF8] text-xs font-mono font-semibold rounded-md border border-[#4F46E5]/20 dark:border-[#818CF8]/25">
               Case Study
             </span>
             {project.featured && (
-              <span className="px-3 py-1 bg-[#E06D53] dark:bg-[#F59E0B] text-white text-xs font-bold rounded-full shadow-sm flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" /> Featured Project
+              <span className="px-2.5 py-1 bg-[#E06D53]/10 dark:bg-[#F59E0B]/15 text-[#C8563D] dark:text-[#F59E0B] text-xs font-semibold rounded-md border border-[#E06D53]/25 dark:border-[#F59E0B]/30">
+                Featured Build
               </span>
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#181A20] dark:text-[#F3F4F6]">
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#181A20] dark:text-[#F3F4F6] leading-tight">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#5A606E] dark:text-[#9CA3AF] leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-[#5A606E] dark:text-[#A1A8B5] leading-relaxed max-w-[65ch]">
             {project.description}
           </p>
 
           {/* Action Links */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-bold shadow-md shadow-[#4F46E5]/20 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold shadow-sm shadow-[#4F46E5]/20 transition-colors cursor-pointer"
               >
-                <span>Live Demo</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Live Deployment</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             )}
             {project.githubUrl && (
@@ -145,10 +164,10 @@ export default async function ProjectDetailPage({ params }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.1)] dark:border-white/10 bg-[#FAF9F6] dark:bg-[#181B24] hover:bg-[#F1EFEA] dark:hover:bg-[#222632] text-[#181A20] dark:text-[#F3F4F6] text-sm font-semibold transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.1)] dark:border-white/15 bg-[#F1EFEA] dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#232836] text-[#181A20] dark:text-[#F3F4F6] text-sm font-semibold transition-colors cursor-pointer"
               >
-                <Github className="w-4 h-4" />
-                <span>Frontend Repo</span>
+                <Github className="w-4 h-4" aria-hidden="true" />
+                <span>{project.githubServerUrl ? 'Frontend Repo' : 'Source Code'}</span>
               </a>
             )}
             {project.githubServerUrl && (
@@ -156,18 +175,46 @@ export default async function ProjectDetailPage({ params }) {
                 href={project.githubServerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.1)] dark:border-white/10 bg-[#FAF9F6] dark:bg-[#181B24] hover:bg-[#F1EFEA] dark:hover:bg-[#222632] text-[#181A20] dark:text-[#F3F4F6] text-sm font-semibold transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.1)] dark:border-white/15 bg-[#F1EFEA] dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#232836] text-[#181A20] dark:text-[#F3F4F6] text-sm font-semibold transition-colors cursor-pointer"
               >
-                <Code2 className="w-4 h-4" />
+                <Code2 className="w-4 h-4" aria-hidden="true" />
                 <span>Backend Repo</span>
               </a>
             )}
           </div>
         </header>
 
-        {/* Media Preview - Full Original Colors */}
+        {/* Architecture Spec Strip */}
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 px-5 rounded-xl border border-[rgba(24,26,32,0.08)] dark:border-white/10 bg-[#F1EFEA]/65 dark:bg-[#171A23]">
+          <div className="space-y-0.5">
+            <dt className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#6E7482] dark:text-[#7C8393]">
+              Architecture
+            </dt>
+            <dd className="text-xs sm:text-sm font-semibold text-[#181A20] dark:text-[#F3F4F6]">
+              {architectureType}
+            </dd>
+          </div>
+          <div className="space-y-0.5">
+            <dt className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#6E7482] dark:text-[#7C8393]">
+              Primary Stack
+            </dt>
+            <dd className="text-xs sm:text-sm font-semibold text-[#181A20] dark:text-[#F3F4F6]">
+              {project.technologies.slice(0, 3).join(' · ')}
+            </dd>
+          </div>
+          <div className="space-y-0.5">
+            <dt className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#6E7482] dark:text-[#7C8393]">
+              Status
+            </dt>
+            <dd className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+              {project.liveUrl ? 'Live in Production' : 'Open Source Release'}
+            </dd>
+          </div>
+        </dl>
+
+        {/* Media Preview */}
         {project.images && project.images[0] && (
-          <section className="overflow-hidden rounded-2xl border border-[rgba(24,26,32,0.08)] shadow-lg bg-white">
+          <section className="overflow-hidden rounded-2xl border border-[rgba(24,26,32,0.1)] dark:border-white/10 bg-[#F1EFEA] dark:bg-[#171A23] shadow-sm">
             <div className="relative aspect-[16/10] w-full">
               <Image
                 src={project.images[0]}
@@ -182,18 +229,15 @@ export default async function ProjectDetailPage({ params }) {
         )}
 
         {/* Tech Stack */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#4F46E5] dark:bg-[#6366F1]" />
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#5A606E] dark:text-[#9CA3AF]">
-              Technologies &amp; Architecture
-            </h2>
-          </div>
+        <section className="space-y-3">
+          <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#6E7482] dark:text-[#7C8393]">
+            Technologies &amp; Tooling
+          </h2>
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-3.5 py-1.5 bg-[#F1EFEA] dark:bg-[#181B24] text-[#181A20] dark:text-[#F3F4F6] text-xs sm:text-sm font-semibold rounded-lg border border-[rgba(24,26,32,0.07)] dark:border-white/10 shadow-xs"
+                className="px-3 py-1.5 bg-[#F1EFEA] dark:bg-[#171A23] text-[#181A20] dark:text-[#F3F4F6] text-xs sm:text-sm font-medium rounded-lg border border-[rgba(24,26,32,0.08)] dark:border-white/10"
               >
                 {tech}
               </span>
@@ -201,28 +245,26 @@ export default async function ProjectDetailPage({ params }) {
           </div>
         </section>
 
-        {/* Engineering Challenges & Solutions in Soft Stone Bento Cards */}
+        {/* Engineering Challenges & Future Roadmap */}
         {(project.challenges || project.futurePlans) && (
-          <section className="space-y-6 pt-4 border-t border-[rgba(24,26,32,0.07)] dark:border-white/10">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-6 border-t border-[rgba(24,26,32,0.08)] dark:border-white/10">
             {project.challenges && (
-              <div className="p-6 rounded-2xl bg-[#F1EFEA] dark:bg-[#181B24] border border-[rgba(24,26,32,0.07)] dark:border-white/10 space-y-2">
-                <h3 className="text-lg font-bold text-[#181A20] dark:text-[#F3F4F6] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#4F46E5] dark:bg-[#6366F1]" />
-                  Engineering Challenges &amp; Architectural Solutions
+              <div className="p-6 rounded-2xl bg-[#F1EFEA]/80 dark:bg-[#171A23] border border-[rgba(24,26,32,0.08)] dark:border-white/10 space-y-2.5">
+                <h3 className="text-base font-bold text-[#181A20] dark:text-[#F3F4F6]">
+                  Engineering Challenges &amp; Solutions
                 </h3>
-                <p className="text-sm sm:text-base text-[#5A606E] dark:text-[#9CA3AF] leading-relaxed">
+                <p className="text-sm text-[#5A606E] dark:text-[#A1A8B5] leading-relaxed">
                   {project.challenges}
                 </p>
               </div>
             )}
 
             {project.futurePlans && (
-              <div className="p-6 rounded-2xl bg-[#F1EFEA] dark:bg-[#181B24] border border-[rgba(24,26,32,0.07)] dark:border-white/10 space-y-2">
-                <h3 className="text-lg font-bold text-[#181A20] dark:text-[#F3F4F6] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#E06D53] dark:bg-[#F59E0B]" />
-                  Planned Roadmap &amp; Future Enhancements
+              <div className="p-6 rounded-2xl bg-[#F1EFEA]/80 dark:bg-[#171A23] border border-[rgba(24,26,32,0.08)] dark:border-white/10 space-y-2.5">
+                <h3 className="text-base font-bold text-[#181A20] dark:text-[#F3F4F6]">
+                  Planned Roadmap &amp; Enhancements
                 </h3>
-                <p className="text-sm sm:text-base text-[#5A606E] dark:text-[#9CA3AF] leading-relaxed">
+                <p className="text-sm text-[#5A606E] dark:text-[#A1A8B5] leading-relaxed">
                   {project.futurePlans}
                 </p>
               </div>
@@ -231,28 +273,33 @@ export default async function ProjectDetailPage({ params }) {
         )}
 
         {/* Internal Linking for Related Projects */}
-        <nav aria-label="Next and previous projects" className="grid grid-cols-2 gap-4 pt-6 border-t border-[rgba(24,26,32,0.07)] dark:border-white/10">
+        <nav
+          aria-label="Next and previous projects"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-[rgba(24,26,32,0.08)] dark:border-white/10"
+        >
           {prevProject ? (
             <Link
               href={`/projects/${prevProject.slug}`}
-              className="p-4 rounded-xl border border-[rgba(24,26,32,0.07)] dark:border-white/10 bg-[#F1EFEA] dark:bg-[#181B24] hover:bg-[#E8E5DD] dark:hover:bg-[#222632] hover:border-[#4F46E5]/40 dark:hover:border-[#6366F1]/40 transition-all flex flex-col gap-1 shadow-xs"
+              className="p-4 rounded-xl border border-[rgba(24,26,32,0.08)] dark:border-white/10 bg-[#F1EFEA]/80 dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#1D212D] hover:border-[#4F46E5]/35 dark:hover:border-[#818CF8]/35 transition-colors flex flex-col gap-1 cursor-pointer"
             >
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#4F46E5] dark:text-[#6366F1]">
-                ← Previous Project
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#818CF8]">
+                ← Previous Case Study
               </span>
               <span className="text-sm sm:text-base font-bold text-[#181A20] dark:text-[#F3F4F6] truncate">
                 {prevProject.title}
               </span>
             </Link>
-          ) : <div />}
+          ) : (
+            <div className="hidden sm:block" />
+          )}
 
           {nextProject && (
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="p-4 rounded-xl border border-[rgba(24,26,32,0.07)] dark:border-white/10 bg-[#F1EFEA] dark:bg-[#181B24] hover:bg-[#E8E5DD] dark:hover:bg-[#222632] hover:border-[#4F46E5]/40 dark:hover:border-[#6366F1]/40 transition-all flex flex-col gap-1 text-right ml-auto w-full shadow-xs"
+              className="p-4 rounded-xl border border-[rgba(24,26,32,0.08)] dark:border-white/10 bg-[#F1EFEA]/80 dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#1D212D] hover:border-[#4F46E5]/35 dark:hover:border-[#818CF8]/35 transition-colors flex flex-col gap-1 sm:text-right w-full cursor-pointer"
             >
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#4F46E5] dark:text-[#6366F1]">
-                Next Project →
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#818CF8]">
+                Next Case Study →
               </span>
               <span className="text-sm sm:text-base font-bold text-[#181A20] dark:text-[#F3F4F6] truncate">
                 {nextProject.title}
@@ -262,7 +309,7 @@ export default async function ProjectDetailPage({ params }) {
         </nav>
 
         {/* Minimal Footer */}
-        <footer className="pt-10 pb-24 border-t border-[rgba(24,26,32,0.07)] dark:border-white/10 text-center text-sm text-[#5A606E] dark:text-[#9CA3AF]">
+        <footer className="pt-10 pb-24 border-t border-[rgba(24,26,32,0.08)] dark:border-white/10 text-center text-sm text-[#5A606E] dark:text-[#A1A8B5]">
           <p>© {new Date().getFullYear()} Tafsir Chowdhury. All rights reserved.</p>
         </footer>
       </main>
