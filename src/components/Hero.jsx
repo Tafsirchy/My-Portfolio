@@ -70,12 +70,13 @@ export default function Hero() {
         >
           <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden ring-1 ring-[rgba(24,26,32,0.14)] dark:ring-white/15 ring-offset-4 ring-offset-[#FAF9F6] dark:ring-offset-[#0F1117] bg-[#F1EFEA] dark:bg-[#171A23] shadow-[0_14px_34px_-10px_rgba(24,26,32,0.18)] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.65)]">
             <Image
-              src="/assets/HeroProfile.png"
+              src="/assets/HeroAvatar.png"
               alt={personalInfo.name}
               fill
-              sizes="(max-width: 640px) 112px, 144px"
+              sizes="(max-width: 640px) 224px, 288px"
+              quality={95}
               priority
-              className="object-cover scale-[1.38] origin-[50%_15%]"
+              className="object-cover object-top"
             />
           </div>
         </motion.div>
