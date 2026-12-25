@@ -300,6 +300,21 @@ export const projects = [
     disableIframe: true,
   },
   {
+    id: 11,
+    slug: "thikkoro",
+    title: "ThikKoro",
+    description: "A bilingual (বাংলা / EN) two-sided home and office appliance repair marketplace for Bangladesh built on a 100% Cash-on-Service and Lead-Credit model. Features problem-first fault posting with photos or 15-second Bangla voice notes, NID & selfie-verified technician directories, masked phone/address lead unlocking capped at 3 unlocks, and role-based demo switching.",
+    images: [
+      "/assets/ThikKoro.jpg"
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Express.js", "Prisma", "PostgreSQL", "Zod", "JWT"],
+    liveUrl: "https://thikkoro.vercel.app",
+    githubUrl: "https://github.com/Tafsirchy/ThikKoro",
+    challenges: "Engineering an npm workspaces monorepo with Hexagonal (Ports & Adapters) separation across Next.js 15 App Router and Express 5 TypeScript APIs so zero-cost demo stores swap cleanly to Supabase PostgreSQL (Prisma 6), bKash, SSL Wireless SMS, and Cloudinary.",
+    futurePlans: "Full production switch with Supabase PostgreSQL persistence, bKash automated lead-credit top-ups, SSL Wireless SMS dispatch, and Cloudinary audio/image storage.",
+    featured: true,
+  },
+  {
     id: 10,
     slug: "mychamber",
     title: "MyChamber",
