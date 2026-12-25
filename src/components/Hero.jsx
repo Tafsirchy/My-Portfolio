@@ -38,7 +38,7 @@ export default function Hero() {
           >
             <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] text-[#181A20] dark:text-[#F3F4F6] leading-[1.08]">
               Hi, I&apos;m{' '}
-              <span className="text-[#4F46E5] dark:text-[#818CF8]">Tafsir</span>.
+              <span className="text-[#0F766E] dark:text-[#2DD4BF]">Tafsir</span>.
             </h1>
           </motion.div>
 
@@ -101,7 +101,7 @@ export default function Hero() {
         <div className="flex flex-wrap items-center gap-3">
           <a
             href="#projects"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold shadow-sm shadow-[#4F46E5]/20 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold shadow-sm shadow-[#0F766E]/20 transition-colors cursor-pointer"
           >
             <span>Explore Selected Work</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -133,7 +133,7 @@ export default function Hero() {
             {personalInfo.location} (UTC+6)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8]" aria-hidden="true" />
+            <Layers className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#2DD4BF]" aria-hidden="true" />
             {projects.length} Production Case Studies
           </span>
         </div>

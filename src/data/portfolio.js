@@ -300,6 +300,36 @@ export const projects = [
     disableIframe: true,
   },
   {
+    id: 10,
+    slug: "mychamber",
+    title: "MyChamber",
+    description: "A calm, bilingual (EN/বাংলা) single-doctor website and daily chamber management platform. Features live multi-chamber schedule switching, real-time serial queue tracking, transparent fee quick-checks, digital visiting cards (.vcf), health guides, and a role-based doctor & assistant staff panel.",
+    images: [
+      "/assets/MyChamber.jpg"
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "TanStack Query", "React Hook Form", "Zod", "Vitest", "Playwright"],
+    liveUrl: "https://mychamber-eta.vercel.app",
+    githubUrl: "https://github.com/Tafsirchy/MyChamber",
+    challenges: "Architecting a pnpm monorepo with an adapter-first boundary separating domain logic from PostgreSQL, Supabase/Auth, S3/R2 storage, Bangladesh SMS gateways, and Resend email, while verifying bilingual flows with 121 unit tests and Playwright E2E suites.",
+    futurePlans: "Full production clinic rollout with automated Bangladesh SMS serial alerts, online patient prescription archiving, and multi-chamber staff shift analytics.",
+    featured: true,
+  },
+  {
+    id: 4,
+    slug: "blood-and-life",
+    title: "BLOOD&LIFE",
+    description: "A full-stack, bilingual (বাংলা / English) national emergency blood dispatch and voluntary donor coordination platform built for Bangladesh. Features live SOS emergency broadcasting, 4-tier geographic donor search, hospital surgical & ICU demand boards, 90-day biological recovery tracking, anti-fraud phone verification, QR donation certificates, and split-token authentication with TOTP 2FA.",
+    images: [
+      "/assets/Blood&Life.png"
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "MongoDB", "Mongoose", "Upstash Redis", "Resend", "Web Push"],
+    liveUrl: "https://blood-life-drab.vercel.app",
+    githubUrl: "https://github.com/Tafsirchy/Blood-Life",
+    challenges: "Engineering an integrated Next.js 16 TypeScript monolith with 4-tier Bangladesh geographic search (Divisions to Unions), MongoDB atomic unit decrements ($inc), 90-day biological recovery cooldowns, split-token JWT refresh rotation with TOTP 2FA, Upstash Redis sliding-window rate limiting, and multi-channel dispatch via Resend, VAPID Web Push, and Telegram.",
+    futurePlans: "Automated SMS gateway fallback for rural low-connectivity emergency donor dispatches, direct hospital blood bank inventory synchronization webhooks, and mandatory production staff TOTP 2FA enforcement.",
+    featured: true,
+  },
+  {
     id: 8,
     slug: "bakery-and-co",
     title: "Bakery & Co.",
@@ -345,21 +375,6 @@ export const projects = [
     githubServerUrl: "https://github.com/Tafsirchy/Habit-Tracker-ServerSide.git",
     challenges: "Designing a complex database schema for tracking habit frequency and history while maintaining high performance for real-time statistical updates.",
     futurePlans: "Adding social features for community habit challenges and developing a mobile application using React Native.",
-    featured: true,
-  },
-  {
-    id: 4,
-    slug: "blood-and-life",
-    title: "BLOOD&LIFE",
-    description: "A full-stack, bilingual (বাংলা / English) national emergency blood dispatch and voluntary donor coordination platform built for Bangladesh. Features live SOS emergency broadcasting, 4-tier geographic donor search, hospital surgical & ICU demand boards, 90-day biological recovery tracking, anti-fraud phone verification, QR donation certificates, and split-token authentication with TOTP 2FA.",
-    images: [
-      "/assets/Blood&Life.png"
-    ],
-    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "MongoDB", "Mongoose", "Upstash Redis", "Resend", "Web Push"],
-    liveUrl: "https://blood-life-drab.vercel.app",
-    githubUrl: "https://github.com/Tafsirchy/Blood-Life",
-    challenges: "Engineering an integrated Next.js 16 TypeScript monolith with 4-tier Bangladesh geographic search (Divisions to Unions), MongoDB atomic unit decrements ($inc), 90-day biological recovery cooldowns, split-token JWT refresh rotation with TOTP 2FA, Upstash Redis sliding-window rate limiting, and multi-channel dispatch via Resend, VAPID Web Push, and Telegram.",
-    futurePlans: "Automated SMS gateway fallback for rural low-connectivity emergency donor dispatches, direct hospital blood bank inventory synchronization webhooks, and mandatory production staff TOTP 2FA enforcement.",
     featured: true,
   },
   {

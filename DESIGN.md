@@ -10,8 +10,8 @@ colors:
   surface-dark: "#171A23"
   ink-dark: "#F3F4F6"
   ink-muted-dark: "#A1A8B5"
-  indigo-primary: "#4F46E5"
-  indigo-dark: "#818CF8"
+  teal-primary: "#0F766E"
+  teal-dark: "#2DD4BF"
   terracotta-warm: "#C8563D"
   amber-dark: "#F59E0B"
 typography:
@@ -52,12 +52,12 @@ spacing:
   section: "80px"
 components:
   button-primary:
-    backgroundColor: "{colors.indigo-primary}"
+    backgroundColor: "{colors.teal-primary}"
     textColor: "#FFFFFF"
     rounded: "{rounded.md}"
     padding: "10px 20px"
   button-primary-hover:
-    backgroundColor: "#4338CA"
+    backgroundColor: "#115E59"
 ---
 
 # Design System: Tafsir Chowdhury Portfolio
@@ -69,7 +69,7 @@ Inspired by warm editorial surfaces (Anthropic's paper canvas), developer hairli
 ## Colors
 - **Light Mode**: Warm Ivory Paper (`#FAF9F6`) paired with Soft Stone panels (`#F1EFEA`), Obsidian Ink (`#181A20`), and Cool Graphite (`#5A606E`).
 - **Dark Mode**: Midnight Ink (`#0F1117`) paired with Elevated Charcoal (`#171A23`), Crisp Paper (`#F3F4F6`), and Slate (`#A1A8B5`).
-- **Purposeful Accents**: Electric Indigo (`#4F46E5` / `#818CF8`) for primary actions and active navigation; Terracotta/Amber (`#C8563D` / `#F59E0B`) for founder/academic highlights; authentic brand colors on social icons by default.
+- **Purposeful Accents**: Deep Studio Teal (`#0F766E` / `#2DD4BF`) for primary actions and active navigation; Terracotta/Amber (`#C8563D` / `#F59E0B`) for founder/academic highlights; authentic brand colors on social icons by default.
 
 ## Typography
 - **Inter** carries display headlines (`-0.035em` tracking, `text-wrap: balance`), section headings, and `65ch` prose (`text-wrap: pretty`).

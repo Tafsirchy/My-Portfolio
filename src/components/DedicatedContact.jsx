@@ -86,9 +86,9 @@ export default function DedicatedContact() {
       value: personalInfo.email,
       href: `mailto:${personalInfo.email}`,
       icon: Mail,
-      accent: 'text-[#4F46E5] dark:text-[#818CF8]',
-      iconBoxBg: 'bg-[#4F46E5]/10 dark:bg-[#6366F1]/15 border-[#4F46E5]/25 dark:border-[#818CF8]/30',
-      hoverBorder: 'hover:border-[#4F46E5]/40 dark:hover:border-[#818CF8]/40',
+      accent: 'text-[#0F766E] dark:text-[#2DD4BF]',
+      iconBoxBg: 'bg-[#0F766E]/10 dark:bg-[#14B8A6]/15 border-[#0F766E]/25 dark:border-[#2DD4BF]/30',
+      hoverBorder: 'hover:border-[#0F766E]/40 dark:hover:border-[#2DD4BF]/40',
       actionText: 'Compose Email',
       onCopy: handleCopyEmail,
       isCopied: copiedEmail,
@@ -201,7 +201,7 @@ export default function DedicatedContact() {
                     href={channel.href}
                     target={channel.href.startsWith('http') ? '_blank' : undefined}
                     rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-semibold text-[#181A20] dark:text-[#F3F4F6] hover:text-[#4F46E5] dark:hover:text-[#818CF8] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-semibold text-[#181A20] dark:text-[#F3F4F6] hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
                   >
                     <span>{channel.actionText}</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -284,7 +284,7 @@ export default function DedicatedContact() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] dark:focus-visible:ring-[#818CF8] focus-visible:border-transparent transition-shadow"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:focus-visible:ring-[#2DD4BF] focus-visible:border-transparent transition-shadow"
               />
             </div>
 
@@ -301,7 +301,7 @@ export default function DedicatedContact() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] dark:focus-visible:ring-[#818CF8] focus-visible:border-transparent transition-shadow"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:focus-visible:ring-[#2DD4BF] focus-visible:border-transparent transition-shadow"
               />
             </div>
           </div>
@@ -317,7 +317,7 @@ export default function DedicatedContact() {
               placeholder="Project Collaboration / Contract Inquiry"
               value={formData.subject}
               onChange={handleChange}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] dark:focus-visible:ring-[#818CF8] focus-visible:border-transparent transition-shadow"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:focus-visible:ring-[#2DD4BF] focus-visible:border-transparent transition-shadow"
             />
           </div>
 
@@ -333,7 +333,7 @@ export default function DedicatedContact() {
               value={formData.message}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] dark:focus-visible:ring-[#818CF8] focus-visible:border-transparent transition-shadow resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-[rgba(24,26,32,0.12)] dark:border-white/15 bg-[#FAF9F6] dark:bg-[#0F1117] text-sm text-[#181A20] dark:text-[#F3F4F6] placeholder:text-[#6E7482] dark:placeholder:text-[#7C8393] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:focus-visible:ring-[#2DD4BF] focus-visible:border-transparent transition-shadow resize-none"
             />
           </div>
 
@@ -346,7 +346,7 @@ export default function DedicatedContact() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold shadow-sm shadow-[#4F46E5]/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold shadow-sm shadow-[#0F766E]/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             {isSubmitting ? (
               <span>Sending...</span>

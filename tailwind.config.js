@@ -25,10 +25,10 @@ export default {
           DEFAULT: '#5A606E',
           muted: '#8A909E',
         },
-        indigo: {
-          accent: '#4F46E5',
-          hover: '#4338CA',
-          subtle: 'rgba(79, 70, 229, 0.10)',
+        primary: {
+          accent: '#0F766E',
+          hover: '#115E59',
+          subtle: 'rgba(15, 118, 110, 0.10)',
         },
         terracotta: {
           DEFAULT: '#E06D53',

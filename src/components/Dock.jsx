@@ -219,9 +219,9 @@ export default function Dock() {
       icon: Home, 
       isExternal: false,
       isActive: pathname === '/',
-      color: 'text-[#4F46E5] dark:text-[#818CF8]',
-      hoverBg: 'hover:bg-[#4F46E5]/10',
-      activeBg: 'bg-[#4F46E5]/15 dark:bg-[#6366F1]/20 ring-1 ring-[#4F46E5]/30 dark:ring-[#818CF8]/35',
+      color: 'text-[#0F766E] dark:text-[#2DD4BF]',
+      hoverBg: 'hover:bg-[#0F766E]/10',
+      activeBg: 'bg-[#0F766E]/15 dark:bg-[#14B8A6]/20 ring-1 ring-[#0F766E]/30 dark:ring-[#2DD4BF]/35',
     },
     { 
       label: 'Projects', 
@@ -229,9 +229,9 @@ export default function Dock() {
       icon: FolderGit2, 
       isExternal: false,
       isActive: pathname === '/projects' || pathname.startsWith('/projects/'),
-      color: 'text-[#4F46E5] dark:text-[#818CF8]',
-      hoverBg: 'hover:bg-[#4F46E5]/10',
-      activeBg: 'bg-[#4F46E5]/15 dark:bg-[#6366F1]/20 ring-1 ring-[#4F46E5]/30 dark:ring-[#818CF8]/35',
+      color: 'text-[#0F766E] dark:text-[#2DD4BF]',
+      hoverBg: 'hover:bg-[#0F766E]/10',
+      activeBg: 'bg-[#0F766E]/15 dark:bg-[#14B8A6]/20 ring-1 ring-[#0F766E]/30 dark:ring-[#2DD4BF]/35',
     },
   ];
 
@@ -284,8 +284,8 @@ export default function Dock() {
       href: personalInfo.resume, 
       icon: FileText, 
       isExternal: true,
-      color: 'text-[#4F46E5] dark:text-[#818CF8]',
-      hoverBg: 'hover:bg-[#4F46E5]/10',
+      color: 'text-[#0F766E] dark:text-[#2DD4BF]',
+      hoverBg: 'hover:bg-[#0F766E]/10',
     },
   ];
 
@@ -376,9 +376,9 @@ export default function Dock() {
               activeTooltip={activeTooltip}
               setActiveTooltip={setActiveTooltip}
               canMagnify={canMagnify}
-              hoverClass="hover:text-[#4F46E5] dark:hover:text-[#6366F1] hover:bg-[#4F46E5]/10"
+              hoverClass="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] hover:bg-[#0F766E]/10"
             >
-              <ArrowUp className={`${RESPONSIVE_ICON_CLASSES} text-[#4F46E5] dark:text-[#818CF8]`} />
+              <ArrowUp className={`${RESPONSIVE_ICON_CLASSES} text-[#0F766E] dark:text-[#2DD4BF]`} />
             </DockButton>
           </>
         )}

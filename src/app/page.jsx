@@ -47,7 +47,7 @@ export default function HomePage() {
             You can email me at{' '}
             <a
               href={`mailto:${personalInfo.email}`}
-              className="text-[#4F46E5] dark:text-[#818CF8] font-medium hover:underline underline-offset-4 transition-colors"
+              className="text-[#0F766E] dark:text-[#2DD4BF] font-medium hover:underline underline-offset-4 transition-colors"
             >
               {personalInfo.email}
             </a>{' '}
@@ -60,7 +60,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F1EFEA] dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#232836] border border-[rgba(24,26,32,0.09)] dark:border-white/10 text-sm font-semibold text-[#181A20] dark:text-[#F3F4F6] transition-colors cursor-pointer"
             >
               <span>Open Contact Form &amp; Socials</span>
-              <ArrowRight className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-[#0F766E] dark:text-[#2DD4BF]" aria-hidden="true" />
             </Link>
           </div>
         </section>

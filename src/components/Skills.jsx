@@ -82,7 +82,7 @@ const skillIconMap = {
   'Node.js': { icon: SiNodedotjs, color: '#5FA04E' },
   'Express.js': { icon: SiExpress, colorClass: 'text-[#181A20] dark:text-white' },
   NestJS: { icon: SiNestjs, color: '#E0234E' },
-  'RESTful API': { icon: Network, colorClass: 'text-[#4F46E5] dark:text-[#818CF8]' },
+  'RESTful API': { icon: Network, colorClass: 'text-[#0F766E] dark:text-[#2DD4BF]' },
   'JWT & OAuth': { icon: SiJsonwebtokens, colorClass: 'text-[#181A20] dark:text-white' },
   MongoDB: { icon: SiMongodb, color: '#47A248' },
   PostgreSQL: { icon: SiPostgresql, color: '#4169E1' },
@@ -153,13 +153,13 @@ export default function Skills() {
                 {category.items.map((skill) => {
                   const meta = skillIconMap[skill.name] || {
                     icon: Network,
-                    colorClass: 'text-[#4F46E5] dark:text-[#818CF8]',
+                    colorClass: 'text-[#0F766E] dark:text-[#2DD4BF]',
                   };
                   const Icon = meta.icon;
                   return (
                     <div
                       key={skill.name}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0F1117] border border-[rgba(24,26,32,0.08)] dark:border-white/10 hover:border-[#4F46E5]/35 dark:hover:border-[#818CF8]/40 text-[#181A20] dark:text-[#F3F4F6] text-xs sm:text-[13px] font-medium transition-colors cursor-default"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0F1117] border border-[rgba(24,26,32,0.08)] dark:border-white/10 hover:border-[#0F766E]/35 dark:hover:border-[#2DD4BF]/40 text-[#181A20] dark:text-[#F3F4F6] text-xs sm:text-[13px] font-medium transition-colors cursor-default"
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 ${meta.colorClass || ''}`}

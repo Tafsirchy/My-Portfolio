@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({ params }) {
         <nav aria-label="Breadcrumb" className="flex items-center justify-between text-sm font-semibold">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 min-h-[40px] text-[#4F46E5] dark:text-[#818CF8] hover:text-[#4338CA] dark:hover:text-[#A5B4FC] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[40px] text-[#0F766E] dark:text-[#2DD4BF] hover:text-[#115E59] dark:hover:text-[#5EEAD4] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Projects</span>
@@ -128,7 +128,7 @@ export default async function ProjectDetailPage({ params }) {
         {/* Header */}
         <header className="space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-1 bg-[#4F46E5]/10 dark:bg-[#6366F1]/15 text-[#4F46E5] dark:text-[#818CF8] text-xs font-mono font-semibold rounded-md border border-[#4F46E5]/20 dark:border-[#818CF8]/25">
+            <span className="px-2.5 py-1 bg-[#0F766E]/10 dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#2DD4BF] text-xs font-mono font-semibold rounded-md border border-[#0F766E]/20 dark:border-[#2DD4BF]/25">
               Case Study
             </span>
             {project.featured && (
@@ -153,7 +153,7 @@ export default async function ProjectDetailPage({ params }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold shadow-sm shadow-[#4F46E5]/20 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold shadow-sm shadow-[#0F766E]/20 transition-colors cursor-pointer"
               >
                 <span>Live Deployment</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -280,9 +280,9 @@ export default async function ProjectDetailPage({ params }) {
           {prevProject ? (
             <Link
               href={`/projects/${prevProject.slug}`}
-              className="p-4 rounded-xl border border-[rgba(24,26,32,0.08)] dark:border-white/10 bg-[#F1EFEA]/80 dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#1D212D] hover:border-[#4F46E5]/35 dark:hover:border-[#818CF8]/35 transition-colors flex flex-col gap-1 cursor-pointer"
+              className="p-4 rounded-xl border border-[rgba(24,26,32,0.08)] dark:border-white/10 bg-[#F1EFEA]/80 dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#1D212D] hover:border-[#0F766E]/35 dark:hover:border-[#2DD4BF]/35 transition-colors flex flex-col gap-1 cursor-pointer"
             >
-              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#818CF8]">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#0F766E] dark:text-[#2DD4BF]">
                 ← Previous Case Study
               </span>
               <span className="text-sm sm:text-base font-bold text-[#181A20] dark:text-[#F3F4F6] truncate">
@@ -296,9 +296,9 @@ export default async function ProjectDetailPage({ params }) {
           {nextProject && (
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="p-4 rounded-xl border border-[rgba(24,26,32,0.08)] dark:border-white/10 bg-[#F1EFEA]/80 dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#1D212D] hover:border-[#4F46E5]/35 dark:hover:border-[#818CF8]/35 transition-colors flex flex-col gap-1 sm:text-right w-full cursor-pointer"
+              className="p-4 rounded-xl border border-[rgba(24,26,32,0.08)] dark:border-white/10 bg-[#F1EFEA]/80 dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#1D212D] hover:border-[#0F766E]/35 dark:hover:border-[#2DD4BF]/35 transition-colors flex flex-col gap-1 sm:text-right w-full cursor-pointer"
             >
-              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#818CF8]">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#0F766E] dark:text-[#2DD4BF]">
                 Next Case Study →
               </span>
               <span className="text-sm sm:text-base font-bold text-[#181A20] dark:text-[#F3F4F6] truncate">

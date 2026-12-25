@@ -12,9 +12,9 @@ const CATEGORY_RULES = [
   },
   {
     id: 'platforms',
-    label: 'Civic, Real Estate & EdTech',
+    label: 'Civic, Healthcare & Platforms',
     match: (p) =>
-      ['shwapner-thikana-ltd', 'smart-youth-ict', 'blood-and-life'].includes(p.slug),
+      ['shwapner-thikana-ltd', 'smart-youth-ict', 'mychamber', 'blood-and-life'].includes(p.slug),
   },
   {
     id: 'apps',
@@ -93,7 +93,7 @@ export default function ProjectsCatalog({ projects }) {
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
-            className="min-h-[40px] px-4 py-2 rounded-lg bg-[#4F46E5] text-white text-xs font-semibold cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-lg bg-[#0F766E] text-white text-xs font-semibold cursor-pointer"
           >
             Reset Filter
           </button>

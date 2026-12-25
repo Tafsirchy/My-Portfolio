@@ -84,11 +84,11 @@ export default function Experience() {
                         href={exp.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/link text-base font-bold text-[#181A20] dark:text-[#F3F4F6] leading-snug hover:text-[#4F46E5] dark:hover:text-[#818CF8] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                        className="group/link text-base font-bold text-[#181A20] dark:text-[#F3F4F6] leading-snug hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <span>{exp.company}</span>
                         <ExternalLink
-                          className="w-3.5 h-3.5 text-[#6E7482] dark:text-[#7C8393] group-hover/link:text-[#4F46E5] dark:group-hover/link:text-[#818CF8] transition-colors"
+                          className="w-3.5 h-3.5 text-[#6E7482] dark:text-[#7C8393] group-hover/link:text-[#0F766E] dark:group-hover/link:text-[#2DD4BF] transition-colors"
                           aria-hidden="true"
                         />
                       </a>
@@ -111,7 +111,7 @@ export default function Experience() {
                       onClick={() => toggleExpand(itemKey)}
                       aria-expanded={isExpanded}
                       aria-label={`${isExpanded ? 'Hide' : 'Show'} details for ${exp.company}`}
-                      className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg bg-[#FAF9F6] dark:bg-[#0F1117] text-[#5A606E] dark:text-[#A1A8B5] hover:text-[#4F46E5] dark:hover:text-[#818CF8] border border-[rgba(24,26,32,0.09)] dark:border-white/10 transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg bg-[#FAF9F6] dark:bg-[#0F1117] text-[#5A606E] dark:text-[#A1A8B5] hover:text-[#0F766E] dark:hover:text-[#2DD4BF] border border-[rgba(24,26,32,0.09)] dark:border-white/10 transition-colors cursor-pointer"
                     >
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
@@ -135,7 +135,7 @@ export default function Experience() {
                     <div className="pt-4 mt-4 sm:pl-[60px] border-t border-[rgba(24,26,32,0.07)] dark:border-white/10 space-y-2.5 text-sm text-[#5A606E] dark:text-[#A1A8B5]">
                       {exp.description && <p className="leading-relaxed max-w-[65ch]">{exp.description}</p>}
                       {exp.achievements && exp.achievements.length > 0 && (
-                        <ul className="space-y-1.5 pl-4 list-disc marker:text-[#4F46E5] dark:marker:text-[#818CF8]">
+                        <ul className="space-y-1.5 pl-4 list-disc marker:text-[#0F766E] dark:marker:text-[#2DD4BF]">
                           {exp.achievements.map((item, i) => (
                             <li key={i} className="leading-relaxed">
                               {item}

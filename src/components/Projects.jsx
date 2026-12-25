@@ -31,7 +31,7 @@ export default function Projects() {
 
         <Link
           href="/projects"
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-[#4F46E5] dark:text-[#818CF8] hover:underline underline-offset-4 shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-[#0F766E] dark:text-[#2DD4BF] hover:underline underline-offset-4 shrink-0 cursor-pointer"
         >
           <span>View all {projects.length}</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -56,7 +56,7 @@ export default function Projects() {
         <div className="pt-2 flex justify-center">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full text-sm font-semibold bg-[#181A20] dark:bg-white text-[#FAF9F6] dark:text-[#181A20] hover:bg-[#4F46E5] dark:hover:bg-[#818CF8] dark:hover:text-[#0F1117] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full text-sm font-semibold bg-[#181A20] dark:bg-white text-[#FAF9F6] dark:text-[#181A20] hover:bg-[#0F766E] dark:hover:bg-[#2DD4BF] dark:hover:text-[#0F1117] transition-colors cursor-pointer"
           >
             <span>Explore All {projects.length} Projects</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -4,7 +4,7 @@ import { ArrowUpRight, Github, ExternalLink, ArrowRight } from 'lucide-react';
 
 export default function ProjectCard({ project }) {
   return (
-    <article className="group flex flex-col justify-between h-full bg-[#F1EFEA]/80 dark:bg-[#171A23] border border-[rgba(24,26,32,0.09)] dark:border-white/10 hover:border-[#4F46E5]/40 dark:hover:border-[#818CF8]/40 rounded-2xl overflow-hidden transition-colors duration-200 p-5">
+    <article className="group flex flex-col justify-between h-full bg-[#F1EFEA]/80 dark:bg-[#171A23] border border-[rgba(24,26,32,0.09)] dark:border-white/10 hover:border-[#0F766E]/40 dark:hover:border-[#2DD4BF]/40 rounded-2xl overflow-hidden transition-colors duration-200 p-5">
       <div>
         {/* Media Preview in full original color — outer stays fixed, inner image scales smoothly */}
         <Link
@@ -29,11 +29,11 @@ export default function ProjectCard({ project }) {
         <div className="space-y-1.5 mb-4">
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1.5 text-lg font-bold tracking-[-0.015em] text-[#181A20] dark:text-[#F3F4F6] group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-lg font-bold tracking-[-0.015em] text-[#181A20] dark:text-[#F3F4F6] group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] transition-colors cursor-pointer"
           >
             <span>{project.title}</span>
             <ArrowUpRight
-              className="w-4 h-4 text-[#6E7482] dark:text-[#7C8393] group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="w-4 h-4 text-[#6E7482] dark:text-[#7C8393] group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
           </Link>
@@ -65,7 +65,7 @@ export default function ProjectCard({ project }) {
       <div className="flex items-center justify-between pt-3.5 border-t border-[rgba(24,26,32,0.08)] dark:border-white/10 text-sm font-medium">
         <Link
           href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition-colors cursor-pointer"
         >
           <span>Case Study</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

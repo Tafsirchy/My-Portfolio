@@ -17,16 +17,16 @@
   --text-subtle: #6E7482;
 
   /* 10% Purposeful Accents */
-  --accent-indigo: #4F46E5;
-  --accent-indigo-hover: #4338CA;
-  --accent-indigo-subtle: rgba(79, 70, 229, 0.10);
+  --accent-primary: #0F766E;
+  --accent-primary-hover: #115E59;
+  --accent-primary-subtle: rgba(15, 118, 110, 0.10);
 
   --accent-terracotta: #C8563D;
   --accent-terracotta-ui: #E06D53;
   --accent-terracotta-subtle: rgba(224, 109, 83, 0.10);
 
   /* Focus & Selection */
-  --focus-ring: #4F46E5;
+  --focus-ring: #0F766E;
 }
 
 .dark {
@@ -44,15 +44,15 @@
   --text-subtle: #7C8393;
 
   /* 10% Purposeful Accents */
-  --accent-indigo: #818CF8;
-  --accent-indigo-hover: #A5B4FC;
-  --accent-indigo-subtle: rgba(99, 102, 241, 0.16);
+  --accent-primary: #2DD4BF;
+  --accent-primary-hover: #5EEAD4;
+  --accent-primary-subtle: rgba(20, 184, 166, 0.16);
 
   --accent-terracotta: #F59E0B;
   --accent-terracotta-ui: #F59E0B;
   --accent-terracotta-subtle: rgba(245, 158, 11, 0.14);
 
-  --focus-ring: #818CF8;
+  --focus-ring: #2DD4BF;
 }
 
 @layer base {
@@ -86,7 +86,7 @@
   }
 
   ::selection {
-    background: var(--accent-indigo);
+    background: var(--accent-primary);
     color: #FFFFFF;
   }
 

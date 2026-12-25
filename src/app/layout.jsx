@@ -142,14 +142,14 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans bg-[#FAF9F6] dark:bg-[#0F1117] text-[#181A20] dark:text-[#F3F4F6] selection:bg-[#4F46E5] selection:text-white min-h-screen relative overflow-x-hidden transition-colors duration-200">
+      <body className="font-sans bg-[#FAF9F6] dark:bg-[#0F1117] text-[#181A20] dark:text-[#F3F4F6] selection:bg-[#0F766E] selection:text-white min-h-screen relative overflow-x-hidden transition-colors duration-200">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:px-4 focus:py-3 focus:bg-[#4F46E5] focus:text-white focus:text-sm focus:font-bold focus:uppercase focus:tracking-widest rounded-lg shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:px-4 focus:py-3 focus:bg-[#0F766E] focus:text-white focus:text-sm focus:font-bold focus:uppercase focus:tracking-widest rounded-lg shadow-lg"
         >
           Skip to content
         </a>

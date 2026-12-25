@@ -60,7 +60,7 @@ const SuccessModal = ({ isOpen, onClose }) => {
           type="button"
           onClick={onClose}
           aria-label="Close confirmation dialog"
-          className="w-full min-h-[44px] py-2.5 px-4 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-bold rounded-xl transition-colors shadow-md shadow-[#4F46E5]/20"
+          className="w-full min-h-[44px] py-2.5 px-4 bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold rounded-xl transition-colors shadow-md shadow-[#0F766E]/20"
         >
           Done
         </button>
