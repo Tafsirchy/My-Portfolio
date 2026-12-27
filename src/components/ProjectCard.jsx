@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Github, ExternalLink, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, ArrowRight } from 'lucide-react';
 
 export default function ProjectCard({ project }) {
   return (
@@ -72,17 +72,6 @@ export default function ProjectCard({ project }) {
         </Link>
 
         <div className="flex items-center gap-1.5">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Source code for ${project.title}`}
-              className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg text-[#5A606E] dark:text-[#A1A8B5] hover:text-[#181A20] dark:hover:text-white hover:bg-[#FAF9F6] dark:hover:bg-[#0F1117] transition-colors cursor-pointer"
-            >
-              <Github className="w-4 h-4" aria-hidden="true" />
-            </a>
-          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}

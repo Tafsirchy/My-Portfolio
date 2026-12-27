@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowUpRight, Github, Code2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { getAllProjects, getProjectBySlug } from '@/data/portfolio';
 import Dock from '@/components/Dock';
 
@@ -67,9 +67,7 @@ export default async function ProjectDetailPage({ params }) {
   const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
   const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
 
-  const architectureType = project.githubServerUrl
-    ? 'Decoupled Frontend & Backend APIs'
-    : 'Unified Full-Stack Application';
+  const architectureType = project.architecture || 'Unified Full-Stack Application';
 
   const projectSchema = {
     '@context': 'https://schema.org',
@@ -157,28 +155,6 @@ export default async function ProjectDetailPage({ params }) {
               >
                 <span>Live Deployment</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            )}
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.1)] dark:border-white/15 bg-[#F1EFEA] dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#232836] text-[#181A20] dark:text-[#F3F4F6] text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <Github className="w-4 h-4" aria-hidden="true" />
-                <span>{project.githubServerUrl ? 'Frontend Repo' : 'Source Code'}</span>
-              </a>
-            )}
-            {project.githubServerUrl && (
-              <a
-                href={project.githubServerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[rgba(24,26,32,0.1)] dark:border-white/15 bg-[#F1EFEA] dark:bg-[#171A23] hover:bg-[#E8E5DD] dark:hover:bg-[#232836] text-[#181A20] dark:text-[#F3F4F6] text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <Code2 className="w-4 h-4" aria-hidden="true" />
-                <span>Backend Repo</span>
               </a>
             )}
           </div>

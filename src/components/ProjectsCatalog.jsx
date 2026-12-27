@@ -8,7 +8,7 @@ const CATEGORY_RULES = [
     id: 'commerce',
     label: 'E-Commerce & SaaS',
     match: (p) =>
-      ['smart24-corporate-ecommerce', 'bristiii-art-gallery', 'bakery-and-co', 'motrubi-ecommerce'].includes(p.slug),
+      ['smart24-corporate-ecommerce', 'bristiii-art-gallery', 'nodly', 'bakery-and-co', 'motrubi-ecommerce'].includes(p.slug),
   },
   {
     id: 'platforms',
@@ -20,7 +20,7 @@ const CATEGORY_RULES = [
     id: 'apps',
     label: 'Productivity & Web Apps',
     match: (p) =>
-      ['habit-tracker', 'greennest-plant-care'].includes(p.slug),
+      ['greennest-plant-care'].includes(p.slug),
   },
 ];
 
