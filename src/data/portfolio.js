@@ -324,6 +324,20 @@ export const projects = [
     featured: true,
   },
   {
+    id: 13,
+    slug: "fairfix",
+    title: "FairFix",
+    description: "A bilingual (বাংলা / EN) guided reverse-bidding auto repair, Dholaikhal spare parts, dynamic roadside SOS, and digital service logbook marketplace for Bangladesh. Features Fair Price benchmarks across cars and bikes, photo & 10-second Bangla voice-note issue posting, masked-phone booking with bKash/Nagad/SSLCommerz, photo-verified hidden damage approvals, old-part replacement proof, and 360° pickup & drop-off tracking.",
+    images: [
+      "/assets/FairFix.jpg"
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Zod", "Leaflet", "Vitest"],
+    liveUrl: "https://fairfixbd.vercel.app",
+    challenges: "Building a modular monolith with Hexagonal (Ports & Adapters) separation across Next.js 15.5 App Router, React 19, and pure TypeScript domain state machines in src/core/, decoupling core logic from pluggable Supabase Postgres, R2, Upstash Redis, SSLCommerz, BD SMS, and Resend adapters (26/26 unit tests passing).",
+    futurePlans: "Full production deployment with Supabase PostgreSQL, R2 storage, Upstash Redis caching, live SSLCommerz/bKash payment webhooks, and expanded roadside SOS coverage across Bangladesh.",
+    featured: true,
+  },
+  {
     id: 10,
     slug: "mychamber",
     title: "MyChamber",

@@ -14,7 +14,7 @@ const CATEGORY_RULES = [
     id: 'platforms',
     label: 'Civic, Healthcare & Platforms',
     match: (p) =>
-      ['shwapner-thikana-ltd', 'smart-youth-ict', 'thikkoro', 'mychamber', 'blood-and-life'].includes(p.slug),
+      ['shwapner-thikana-ltd', 'smart-youth-ict', 'thikkoro', 'fairfix', 'mychamber', 'blood-and-life'].includes(p.slug),
   },
   {
     id: 'apps',
