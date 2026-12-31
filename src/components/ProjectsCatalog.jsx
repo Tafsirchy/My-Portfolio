@@ -8,19 +8,19 @@ const CATEGORY_RULES = [
     id: 'commerce',
     label: 'E-Commerce & SaaS',
     match: (p) =>
-      ['smart24-corporate-ecommerce', 'bristiii-art-gallery', 'nodly', 'bakery-and-co', 'motrubi-ecommerce'].includes(p.slug),
+      ['smart24-corporate-ecommerce', 'nodly', 'motrubi-ecommerce', 'bristiii-art-gallery', 'bakery-and-co', 'greennest-plant-care'].includes(p.slug),
+  },
+  {
+    id: 'marketplaces',
+    label: 'Healthcare & Marketplaces',
+    match: (p) =>
+      ['fairfix', 'blood-and-life', 'thikkoro', 'mychamber'].includes(p.slug),
   },
   {
     id: 'platforms',
-    label: 'Civic, Healthcare & Platforms',
+    label: 'PropTech & EdTech',
     match: (p) =>
-      ['shwapner-thikana-ltd', 'smart-youth-ict', 'thikkoro', 'fairfix', 'mychamber', 'blood-and-life'].includes(p.slug),
-  },
-  {
-    id: 'apps',
-    label: 'Productivity & Web Apps',
-    match: (p) =>
-      ['greennest-plant-care'].includes(p.slug),
+      ['smart-youth-ict', 'shwapner-thikana-ltd'].includes(p.slug),
   },
 ];
 

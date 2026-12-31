@@ -18,9 +18,9 @@ export default function ProjectCard({ project }) {
             sizes="(max-width: 768px) 100vw, 420px"
             className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
-          {project.featured && (
+          {(project.caseStudy?.category || project.featured) && (
             <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#181A20]/85 dark:bg-[#0F1117]/90 backdrop-blur-sm border border-white/15 text-[#FAF9F6] text-[11px] font-medium">
-              Featured
+              {project.caseStudy?.category || 'Featured'}
             </span>
           )}
         </Link>
