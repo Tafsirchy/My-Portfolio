@@ -6,7 +6,8 @@ import {
   MapPin, 
   Copy, 
   Check, 
-  Send, 
+  Send,
+  Loader2,
   ExternalLink,
 } from 'lucide-react';
 import { SiWhatsapp, SiGithub, SiLinkedin, SiX, SiFacebook } from 'react-icons/si';
@@ -346,10 +347,14 @@ export default function DedicatedContact() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold shadow-sm shadow-[#0F766E]/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            aria-busy={isSubmitting}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold shadow-sm shadow-[#0F766E]/20 disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             {isSubmitting ? (
-              <span>Sending...</span>
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                <span>Sending...</span>
+              </>
             ) : (
               <>
                 <span>Send Message</span>

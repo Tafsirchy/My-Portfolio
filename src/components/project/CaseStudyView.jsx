@@ -17,7 +17,7 @@ export default function CaseStudyView({ project }) {
               alt={`${project.title} live interface preview`}
               fill
               sizes="(max-width: 896px) 100vw, 800px"
-              priority
+              preload
               className="object-cover object-top"
             />
           </div>

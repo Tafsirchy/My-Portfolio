@@ -9,7 +9,7 @@ export default function ProjectCard({ project }) {
         {/* Media Preview in full original color — outer stays fixed, inner image scales smoothly */}
         <Link
           href={`/projects/${project.slug}`}
-          className="block relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#FAF9F6] dark:bg-[#0F1117] border border-[rgba(24,26,32,0.08)] dark:border-white/10 mb-4"
+          className="block relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#E8E5DD]/60 dark:bg-[#1D212D] border border-[rgba(24,26,32,0.08)] dark:border-white/10 mb-4"
         >
           <Image
             src={project.images[0]}

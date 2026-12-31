@@ -118,6 +118,45 @@
   background: #C8C2B4;
 }
 
+/* Theme-matched lightweight shimmer skeleton (zero layout shift, reduced-motion safe) */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background-color: #E8E5DD;
+  background-image: linear-gradient(
+    90deg,
+    #E8E5DD 0%,
+    #F5F3EE 45%,
+    #E8E5DD 90%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+.dark .skeleton {
+  background-color: #171A23;
+  background-image: linear-gradient(
+    90deg,
+    #171A23 0%,
+    #232836 45%,
+    #171A23 90%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background-image: none;
+  }
+}
+
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #3B4154;
 }

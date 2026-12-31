@@ -75,7 +75,7 @@ export default function Hero() {
               fill
               sizes="(max-width: 640px) 224px, 288px"
               quality={95}
-              priority
+              preload
               className="object-cover object-top"
             />
           </div>
