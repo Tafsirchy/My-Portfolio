@@ -8,7 +8,7 @@ const CATEGORY_RULES = [
     id: 'commerce',
     label: 'E-Commerce & SaaS',
     match: (p) =>
-      ['smart24-corporate-ecommerce', 'nodly', 'motrubi-ecommerce', 'bristiii-art-gallery', 'bakery-and-co', 'greennest-plant-care'].includes(p.slug),
+      ['smart24-corporate-ecommerce', 'careeros', 'nodly', 'motrubi-ecommerce', 'bristiii-art-gallery', 'bakery-and-co', 'greennest-plant-care'].includes(p.slug),
   },
   {
     id: 'marketplaces',

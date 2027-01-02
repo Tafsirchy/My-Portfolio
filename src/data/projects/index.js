@@ -1,6 +1,7 @@
 import smart24CorporateEcommerce from './smart24-corporate-ecommerce/index.js';
 import smartYouthIct from './smart-youth-ict/index.js';
 import shwapnerThikanaLtd from './shwapner-thikana-ltd/index.js';
+import careeros from './careeros/index.js';
 import nodly from './nodly/index.js';
 import fairfix from './fairfix/index.js';
 import bloodAndLife from './blood-and-life/index.js';
@@ -15,6 +16,7 @@ export const projects = [
   smart24CorporateEcommerce,
   smartYouthIct,
   shwapnerThikanaLtd,
+  careeros,
   nodly,
   fairfix,
   bloodAndLife,
